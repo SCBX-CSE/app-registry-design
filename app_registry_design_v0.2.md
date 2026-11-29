@@ -11,7 +11,7 @@
 | Previous version | [v0.1](app_registry_design_v0.1.md) (24 Nov 2026). Changes from v0.1 are listed in [Appendix C](#appendix-c--changes-from-v01) |
 | Implementation plan | [`app_registry_implementation_breakdown_v0.2.md`](app_registry_implementation_breakdown_v0.2.md) |
 
-> **Platform decision pending (O9).** This design uses Microsoft 365. Jira Service Management **Assets** is being evaluated as an alternative, using 2 JSM licenses that are already available (see §13.1). The data model, thresholds, review process, and operating model in this document apply to either platform. §4, §6, §7, and §9 are M365-specific.
+> **Platform decision (O9, closed 29 Nov 2026): Microsoft 365.** Everyone in the organization already uses M365, and Lists, Power Automate, and Power BI are confirmed in the SCBX subscription. JSM Assets was considered and not selected (§13.1).
 
 ---
 
@@ -722,9 +722,13 @@ O7 confirms which instance(s) carry the field.
 | Need for automated cloud inventory | Pull from Azure Resource Graph / AWS Config / GCP Asset Inventory into Power BI or Dataverse |
 | Application owners find Lists forms hard to use | Add a **Canvas Power App** or Power Apps list form over the existing Lists (no data migration) |
 
-### 13.1 Platform alternative under evaluation: JSM Assets (O9)
+### 13.1 Alternative considered: JSM Assets (not selected)
 
-SCBX has 2 JSM licenses available. Assets is now included in JSM / Service Collection **Standard** and above, priced by object count (Standard includes 5,000 objects; this registry needs about 1,200–1,400). The registry would fit within existing licenses.
+**Decision (O9, 29 Nov 2026): Microsoft 365.** All users already work in M365, so owners need no new tool, account, or training to maintain their records. Lists, Power Automate, and Power BI are confirmed in the SCBX subscription. CCoE also owns the M365 site directly, while the JSM site is administered by the SCBX Support team.
+
+The comparison below is kept for reference. JSM Assets stays an exit option (§13) if CMDB needs grow.
+
+SCBX has 2 JSM licenses available. Assets is included in JSM / Service Collection **Standard** and above, priced by object count (Standard includes 5,000 objects; this registry needs about 1,200–1,400).
 
 | | M365 (this design) | JSM Assets |
 |---|---|---|
@@ -734,10 +738,9 @@ SCBX has 2 JSM licenses available. Assets is now included in JSM / Service Colle
 | Reporting | Power BI (strong) | Basic Assets reports. Power BI via API optional |
 | Extra licensing | Power BI Pro for viewers (unless E5) and 1 M365 license for the service account | About $0 if the 2 seats are on Standard/Premium and unused. Owners edit with the Assets User role (to be confirmed) or through portal requests |
 | Administration | CCoE owns the site | Site administered by the SCBX Support team |
+| User familiarity | All staff already use M365 | Owners would need Atlassian accounts and Assets access |
 
-**Facts to confirm before deciding:** JSM plan of the 2 licenses; whether the seats are unused and can be assigned to CCoE; whether JSM and CSE Jira Software are on the same Atlassian site; whether owners can edit objects with only the Assets User role; the M365 plan (E3/E5) and number of dashboard viewers.
-
-If JSM Assets is chosen, §5 (data model), §7.1 and §7.8 rules (thresholds, dedup, status changes, message content), §8.1 roles, and §12 (operating model) carry over unchanged. §4, §6, §7 (implementation), and §9 are rewritten for Assets.
+If the registry later moves to JSM Assets, §5 (data model), the §7.1 and §7.8 rules, §8.1 roles, and §12 (operating model) carry over unchanged.
 
 ---
 
@@ -747,7 +750,7 @@ The detailed breakdown is in [`app_registry_implementation_breakdown_v0.2.md`](a
 
 | Phase | Weeks | Activities | Exit gate |
 |---|---|---|---|
-| **P0 — Prepare** | W0 | Close O1, O3, O4, O8, O9. Request the service account (O2). Send the data collection template | G0: decisions recorded, service account requested |
+| **P0 — Prepare** | W0 | Close O1, O3, O4, O8. Request the service account (O2). Send the data collection template | G0: decisions recorded, service account requested |
 | **P1 — Foundation** | W1 | Site, groups, lists, views, forms, Config | G1: lists reviewed by CCoE |
 | **P2 — Data** | W1–W3 | Clean, assign IDs, import, validate | G2: 50 apps loaded, average completeness ≥ 80% |
 | **P3 — Automate** | W2–W3 | F1, F2, F4–F7 in test mode | G3: flow tests pass, notifications to CCoE only |
@@ -796,8 +799,7 @@ The service account (O2) is on the critical path. Flows can be built under a Reg
 | Version history lost to automation updates | Audit trail incomplete | Write-on-change rule; 500 versions |
 | Cost or contract data exposed | Confidentiality breach | Separate restricted `License_Financials` list. Sensitivity label |
 | Scope creep toward a full CMDB | Lists become unmanageable | Exit criteria in §13. Change control through CCoE |
-| Licensing assumption incorrect | Unplanned cost | Confirm M365 / Power BI entitlements and viewer count before build (O1) |
-| Platform decision changes after build starts | Rework | Close O9 in W0, before list build |
+| Licensing assumption incorrect | Unplanned cost | Lists, Power Automate, and Power BI confirmed in the subscription. Confirm the Power BI license type for viewers before the report is shared (O1) |
 
 ---
 
@@ -805,7 +807,7 @@ The service account (O2) is on the critical path. Flows can be built under a Reg
 
 | # | Item | Owner | Due |
 |---|---|---|---|
-| O1 | Confirm Power Automate (standard connectors) and Power BI Pro entitlements for builders and viewers, the M365 plan (E3/E5), and the number of viewers | M365 Admin | End W0 |
+| O1 | **Partly closed (29 Nov 2026):** Lists, Power Automate, and Power BI are in the SCBX subscription. **Still to confirm:** whether viewers have Power BI **Pro** (included in M365 E5) or only Power BI Free, and the number of viewers. Free users cannot open shared reports unless the workspace is on Fabric F64+ capacity | M365 Admin | End W0 |
 | O2 | Provision service account `svc-appregistry`: licensed mailbox, Teams license and membership of the alerts team, Conditional Access / MFA approach per SCBX standard | IAM | End W1 |
 | O3 | Confirm data classification of the registry and the sensitivity label | Security | End W0 |
 | O4 | Confirm cost data approach: Option A (`License_Financials`, default) or Option B (§8.3) | CCoE Lead / Procurement | End W0 |
@@ -813,7 +815,7 @@ The service account (O2) is on the critical path. Flows can be built under a Reg
 | O6 | Agree on criticality definitions (align with SCBX BIA / IT risk standard) | CCoE / Risk | End W2 |
 | O7 | Confirm which Jira instance(s) carry the App ID field: SCBX Support JSM, CSE Jira Software, or both | Support Lead / CSE Team Lead | End W2 |
 | O8 | Confirm the registry is the CSE application register and the only source of expiry reminders; update CSE Jira Operating Model §5.2 and §14.3 | CSE Team Lead | End W0 |
-| O9 | Platform decision: M365 (this design) or JSM Assets (§13.1) | CCoE Lead / CSE Team Lead | End W0 |
+| O9 | ~~Platform decision: M365 or JSM Assets~~ **Closed 29 Nov 2026: Microsoft 365** (§13.1) | CCoE Lead | Closed |
 
 ---
 
@@ -872,4 +874,5 @@ The review findings (R1–R20) and how each was resolved are listed in the [impl
 | R18 | Power BI viewer licensing made explicit | §3 A2, §9.1, §16 O1 |
 | R19 | Plan revised to 5–6 weeks with W0 prerequisites and gates | §14 |
 | R20 | `CriticalityConfirmed` column and view; assumption A6 | §3, §5.2, §6.1 |
-| — | Added F7 backup flow, missed-threshold rule (T19), delete test (T20), JSM Assets alternative (§13.1, O9) | §7.7, §7.1, §13.1, §14.1, §16 |
+| — | Added F7 backup flow, missed-threshold rule (T19), delete test (T20), JSM Assets comparison (§13.1) | §7.7, §7.1, §13.1, §14.1, §16 |
+| — | **29 Nov 2026 update:** O9 closed (Microsoft 365); O1 partly closed (Lists, Power Automate, Power BI confirmed in subscription) | Header, §13.1, §14, §15, §16 |

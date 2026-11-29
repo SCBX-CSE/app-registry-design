@@ -23,7 +23,7 @@ The main changes are:
 - cost data is in a **restricted list**;
 - there is a new **monthly owner check** (F6) and **backup export** (F7).
 
-**One decision blocks the build: O9, the platform.** The 2 available JSM licenses may make JSM Assets a lower-cost alternative (design §13.1). This breakdown is for the M365 design. §9 shows what changes if JSM Assets is chosen. Close O9 in Week 0, before list build starts.
+**Platform decided (O9, 29 Nov 2026): Microsoft 365.** Everyone in the organization already uses M365, and Lists, Power Automate, and Power BI are confirmed in the subscription. JSM Assets was considered and not selected (design §13.1). The remaining licensing question is whether dashboard viewers have Power BI Pro (O1).
 
 Plan: **about 5–6 weeks elapsed, about 34 person-days of builder effort** (§4).
 
@@ -68,7 +68,7 @@ Severity: **High** = must fix before build. **Medium** = fix during build. **Low
 | R19 | 3-week plan ignored the service-account lead time. | 5–6 week plan with W0 prerequisites and gates | §14 |
 | R20 | No interim handling while criticality definitions are open. | `CriticalityConfirmed` column, view, and assumption A6 | §3, §5.2, §6.1 |
 
-Also added in v0.2: F7 backup flow, a rule for items created after several thresholds have passed (only the lowest threshold is sent), test cases T10–T20, and the JSM Assets alternative (§13.1, O9).
+Also added in v0.2: F7 backup flow, a rule for items created after several thresholds have passed (only the lowest threshold is sent), test cases T10–T20, and the JSM Assets comparison (§13.1, closed as O9).
 
 ---
 
@@ -78,8 +78,8 @@ From design §16. Build tasks that depend on them are marked in §5.
 
 | # | Decision / prerequisite | Owner | Blocks | Target |
 |---|---|---|---|---|
-| **O9** | **Platform: M365 or JSM Assets** | CCoE Lead / CSE Team Lead | **Everything from E1 on** | End W0 |
-| O1 | Power Automate and Power BI entitlements; M365 plan (E3/E5); viewer count | M365 Admin | E5, go-live | End W0 |
+| O9 | ~~Platform~~ **Closed 29 Nov 2026: Microsoft 365** | CCoE Lead | — | Closed |
+| O1 | **Partly closed:** Lists, Power Automate, Power BI confirmed in subscription. Still open: Power BI Pro vs Free for viewers, and viewer count | M365 Admin | AR-50, sharing the report | End W0 |
 | O2 | Service account: mailbox, Teams license and membership, Conditional Access | IAM | E4 (final ownership) | End W1 |
 | O3 | Data classification and sensitivity label | Security | AR-11 | End W0 |
 | O4 | Cost data Option A (default) or B | CCoE Lead / Procurement | AR-13 | End W0 |
@@ -96,7 +96,7 @@ From design §16. Build tasks that depend on them are marked in §5.
 
 | Phase | Weeks | Goal | Exit gate |
 |---|---|---|---|
-| **P0 — Prepare** | W0 | Decisions, accounts, data request sent | **G0:** O9, O1, O3, O4, O8 closed; O2 requested |
+| **P0 — Prepare** | W0 | Decisions, accounts, data request sent | **G0:** O1, O3, O4, O8 closed; O2 requested |
 | **P1 — Foundation** | W1 | Site, groups, all lists, views, forms | **G1:** Lists reviewed by CCoE; test data entered by hand |
 | **P2 — Data** | W1–W3 | Clean, load, and validate initial data | **G2:** 50 apps loaded, average completeness ≥ 80%, licenses loaded |
 | **P3 — Automate** | W2–W3 | Flows F1, F2, F4–F7 in test mode | **G3:** Flow tests pass with notifications to CCoE only |
@@ -112,7 +112,7 @@ gantt
     dateFormat  YYYY-MM-DD
     axisFormat  %d %b
     section P0 Prepare
-    Decisions O1-O9, accounts          :p0, 2026-12-07, 5d
+    Decisions O1-O8, accounts          :p0, 2026-12-07, 5d
     section P1 Foundation
     Site, groups, lists, views, forms  :p1, after p0, 5d
     section P2 Data
@@ -130,7 +130,7 @@ gantt
 
 Dates are indicative, starting Monday 7 Dec 2026. Shift them to your actual start and leave buffer for the year-end holidays.
 
-**Critical path:** O9 platform decision → list build → flows F1/F4 → test run → UAT. Service account provisioning (O2) runs in parallel: flows are built under a Registry Admin account inside the solution and re-pointed through connection references when the account is ready. Data collection from owners is the second longest path, so send the template in W0 (AR-31).
+**Critical path:** list build → flows F1/F4 → test run → UAT. Service account provisioning (O2) runs in parallel: flows are built under a Registry Admin account inside the solution and re-pointed through connection references when the account is ready. Data collection from owners is the second longest path, so send the template in W0 (AR-31).
 
 ### 4.3 Effort summary
 
@@ -162,7 +162,7 @@ Roles: **RA** = CCoE Registry Admin, **MB** = M365 / Lists builder, **PA** = Pow
 | ID | Task | Design § | Role | PD | Depends | Acceptance criteria |
 |---|---|---|---|---:|---|---|
 | AR-01 | Kick-off: confirm scope, RACI, and this plan with CCoE Lead; name 2–3 Registry Admins | §2, §12.1 | RA | 0.5 | — | Plan approved; admins named |
-| AR-02 | Drive O9, O1, O3, O4, O6, O8 to closure; record outcomes in the design | §13.1, §16 | RA | 1.0 | AR-01 | Each decision recorded with owner and date |
+| AR-02 | Drive O1 (Power BI viewer licensing), O3, O4, O6, O8 to closure; record outcomes in the design | §16 | RA | 1.0 | AR-01 | Each decision recorded with owner and date |
 | AR-03 | Update CSE Jira Operating Model §5.2 and §14.3: registry = application register; registry owns reminders | §10 | CSE Team Lead | 0.5 | O8 | Jira model updated and reviewed |
 | AR-04 | Request service account `svc-appregistry`: mailbox, Teams license and alerts-team membership, Power Automate, Power BI if needed, Conditional Access | §3 C2, §8.2, O2 | RA → IAM | 0.5 | AR-01 | Account signs in to SharePoint, Outlook, Teams, Power Automate; CA approved by Security |
 
@@ -171,7 +171,7 @@ Roles: **RA** = CCoE Registry Admin, **MB** = M365 / Lists builder, **PA** = Pow
 | ID | Task | Design § | Role | PD | Depends | Acceptance criteria |
 |---|---|---|---|---:|---|---|
 | AR-10 | Create Entra ID groups `AppReg-Admins`, `-Contributors`, `-Readers`, `-Finance` | §8.1 | IAM | 0.5 | AR-01 | Groups exist with initial members |
-| AR-11 | Create private site `SCBX-AppRegistry`; disable external sharing; apply sensitivity label; map groups to permissions | §4.2, §8.1, §8.2 | MB | 0.5 | AR-10, O3, O9 | Reader cannot edit; label shown on site |
+| AR-11 | Create private site `SCBX-AppRegistry`; disable external sharing; apply sensitivity label; map groups to permissions | §4.2, §8.1, §8.2 | MB | 0.5 | AR-10, O3 | Reader cannot edit; label shown on site |
 | AR-12 | Create `Applications`, `Technology`, `Licenses & Contracts`, `App-Technology Map` with all columns, including `NoticeDeadline`, `CriticalityConfirmed`, and `OwnerIssue`; enforce unique IDs; index IDs and `ExpiryDate`; versioning 500 | §5.2–5.5, §8.2 | MB | 2.0 | AR-11 | Internal names match design; required fields enforced; map `Title` not required |
 | AR-13 | Create `License_Financials` with broken inheritance (Finance + Admins), or skip if O4 = Option B | §5.6, §8.3 | MB | 0.5 | AR-12, O4 | Contributor cannot open the list |
 | AR-14 | Create `Ref_Vendors`, `Ref_Units`, `Config` (all keys in §5.6, `NotifyMode=Test`), `Notification_Log` (unique indexed `LogKey`; service account write only), `Registry Backups` library (restricted) | §5.6 | MB | 0.5 | AR-11 | Config seeded; Log not editable by Contributors |
@@ -274,7 +274,7 @@ Test cases T1–T20 are in design v0.2 §14.1. T10–T20 cover the review fixes:
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Platform decision (O9) not closed in W0 | Build starts on the wrong platform, or slips | Time-box the JSM check to W0 (§9); default to M365 if facts are not confirmed by the end of W0 |
+| Viewers have only Power BI Free (O1) | Management cannot open the report | Confirm in W0. If needed, license only the key viewers with Pro, and share Lists views in the Teams tab with everyone else |
 | Service account provisioning is slow (O2) | Flows can't run under the right owner | Build under an Admin account in the solution; re-point connection references when ready |
 | Owners don't return data in time | Registry launches incomplete | Pre-fill from the SCBX Port list; owners only confirm; escalate via Unit Heads in W2 |
 | License data scattered across Procurement and owners | Low expiry coverage at launch | Load certificates and the top-20 contracts by value first; others in a second wave |
@@ -291,23 +291,3 @@ Test cases T1–T20 are in design v0.2 §14.1. T10–T20 cover the review fixes:
 - Design v1.0 and the admin runbook merged in this repository.
 - Two weeks of hypercare with no unexplained failed flow runs.
 - CSE Jira Operating Model updated to point to the registry as the application register.
-
----
-
-## 9. If O9 Selects JSM Assets
-
-If the platform decision moves to JSM Assets, this plan changes as follows. Effort figures are indicative and will be confirmed in a separate breakdown.
-
-| Epic | Change | Indicative PD |
-|---|---|---:|
-| E0 | Same, plus confirm Assets roles and the site's automation quota headroom with the SCBX Support team (site admins) | 2.5 |
-| E1 | Replaced: Assets schema and object types (Application, Technology, License, Vendor, Unit), reference attributes instead of a map list, roles, a restricted object type for financials | 3.0 |
-| E2 | Replaced: object views, saved searches, portal request types for "update my record" and annual review | 2.0 |
-| E3 | Mostly the same; import by CSV through the Assets importer | 5.0 |
-| E4 | Replaced: Jira automation rules that apply the same thresholds, notice, dedup, and status rules (design §7.1) | 5.0 |
-| E5 | Assets reports for operations; Power BI only if management needs it | 1.5–4.5 |
-| E6 | Simpler: native Assets object field on JSM and CSE Jira tickets (if on the same site) | 0.5 |
-| E7, E8 | Same scope, with tests re-pointed to Assets | 5.0 |
-| **Total** | | **≈ 25–28** |
-
-Unchanged: the data model, the alert thresholds and rules, roles, RACI, and the governance cadence.
