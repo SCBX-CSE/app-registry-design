@@ -1,0 +1,174 @@
+// =============================================================================================
+// SCBX App Registry — DAX (design v0.2 §9.2)
+// Create a table "_Measures" (Enter data, one blank column, then hide the column) and add the
+// measures below to it. The Date table is a calculated table (Modeling > New table).
+// All date logic uses [Today BKK]: the Power BI service evaluates TODAY() in UTC (R13).
+// =============================================================================================
+
+// ---------- Calculated table ----------------------------------------------------------------
+Date =
+VAR _Start = DATE ( 2020, 1, 1 )
+VAR _End   = DATE ( YEAR ( UTCNOW () ) + 5, 12, 31 )
+RETURN
+    ADDCOLUMNS (
+        CALENDAR ( _Start, _End ),
+        "Year", YEAR ( [Date] ),
+        "Month No", MONTH ( [Date] ),
+        "Month", FORMAT ( [Date], "MMM yyyy" ),
+        "Month Start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 )
+    )
+// Mark as date table on [Date]; sort "Month" by "Month Start".
+
+// ---------- Base ----------------------------------------------------------------------------
+Today BKK =
+VAR _Now = UTCNOW () + TIME ( 7, 0, 0 )
+RETURN DATE ( YEAR ( _Now ), MONTH ( _Now ), DAY ( _Now ) )
+
+Active Apps =
+CALCULATE ( COUNTROWS ( Applications ), Applications[Lifecycle] <> "Retired" )
+
+Critical Apps =
+CALCULATE ( [Active Apps], Applications[Criticality] = "Critical" )
+
+Retiring Apps =
+CALCULATE ( COUNTROWS ( Applications ), Applications[Lifecycle] = "Retiring" )
+
+Open Licenses =
+CALCULATE ( COUNTROWS ( Licenses ), Licenses[IsOpen] = TRUE () )
+
+// ---------- Expiry ---------------------------------------------------------------------------
+Days To Expiry =
+VAR _Today = [Today BKK]
+VAR _Exp = SELECTEDVALUE ( Licenses[ExpiryDate] )
+RETURN IF ( NOT ISBLANK ( _Exp ), INT ( _Exp - _Today ) )
+
+Days To Notice =
+VAR _Today = [Today BKK]
+VAR _N = SELECTEDVALUE ( Licenses[NoticeDeadline] )
+RETURN IF ( NOT ISBLANK ( _N ), INT ( _N - _Today ) )
+
+Expiry Band (live) =
+VAR _D = [Days To Expiry]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( _D ), BLANK (),
+        _D < 0, "Expired",
+        _D <= 7, "≤7",
+        _D <= 30, "≤30",
+        _D <= 60, "≤60",
+        _D <= 90, "≤90",
+        "Healthy"
+    )
+
+Expiring 30d =
+VAR _Today = [Today BKK]
+RETURN
+    CALCULATE (
+        COUNTROWS ( Licenses ),
+        Licenses[ExpiryDate] >= _Today,
+        Licenses[ExpiryDate] <= _Today + 30,
+        Licenses[IsOpen] = TRUE ()
+    )
+
+Expiring 90d =
+VAR _Today = [Today BKK]
+RETURN
+    CALCULATE (
+        COUNTROWS ( Licenses ),
+        Licenses[ExpiryDate] >= _Today,
+        Licenses[ExpiryDate] <= _Today + 90,
+        Licenses[IsOpen] = TRUE ()
+    )
+
+Notice Due 60d =
+VAR _Today = [Today BKK]
+RETURN
+    CALCULATE (
+        COUNTROWS ( Licenses ),
+        Licenses[NoticeDeadline] >= _Today,
+        Licenses[NoticeDeadline] <= _Today + 60,
+        Licenses[IsOpen] = TRUE ()
+    )
+
+Expired Items =
+VAR _Today = [Today BKK]
+RETURN
+    CALCULATE (
+        COUNTROWS ( Licenses ),
+        Licenses[ExpiryDate] < _Today,
+        Licenses[IsOpen] = TRUE ()
+    )
+
+// ---------- Governance ----------------------------------------------------------------------
+Reviews Overdue =
+VAR _Today = [Today BKK]
+RETURN CALCULATE ( [Active Apps], Applications[NextReviewDate] < _Today )
+
+Avg Completeness =
+CALCULATE ( AVERAGE ( Applications[Completeness] ), Applications[Lifecycle] <> "Retired" )
+
+Apps Below 80% =
+CALCULATE ( [Active Apps], Applications[Completeness] < 80 )
+
+Owner Issues =
+CALCULATE ( [Active Apps], Applications[OwnerIssue] = TRUE () )
+
+Critical Without DR or RTO =
+CALCULATE (
+    [Active Apps],
+    Applications[Criticality] = "Critical",
+    FILTER ( Applications, Applications[DRAvailable] <> "Yes" || ISBLANK ( Applications[RTO] ) || ISBLANK ( Applications[RPO] ) )
+)
+
+Criticality Unconfirmed =
+CALCULATE ( [Active Apps], Applications[CriticalityConfirmed] <> TRUE () )
+
+Tech EoS 12m =
+VAR _Today = [Today BKK]
+RETURN
+    CALCULATE (
+        COUNTROWS ( Technology ),
+        NOT ISBLANK ( Technology[EndOfSupportDate] ),
+        Technology[EndOfSupportDate] <= _Today + 365
+    )
+
+// ---------- Impact analysis (page 3) --------------------------------------------------------
+// Use as a visual-level filter on the Applications table visual: "Is Impacted =
+VAR _LicFiltered = ISFILTERED ( Licenses )
+VAR _TechFiltered = ISFILTERED ( Technology )
+// Technologies in scope: from the selected licenses, otherwise from the selected technologies.
+// FILTER(<table>, <constant>) keeps all rows or none (DAX IF cannot return a table).
+VAR _SelTech =
+    UNION (
+        FILTER ( VALUES ( Licenses[TechnologyId] ), _LicFiltered ),
+        FILTER ( VALUES ( Technology[ID] ), NOT _LicFiltered )
+    )
+VAR _ViaTech =
+    CALCULATETABLE (
+        VALUES ( AppTechMap[ApplicationId] ),
+        TREATAS ( _SelTech, AppTechMap[TechnologyId] ),
+        REMOVEFILTERS ( Applications )
+    )
+VAR _Direct =
+    FILTER (
+        CALCULATETABLE (
+            VALUES ( LicenseAppMap[ApplicationId] ),
+            TREATAS ( VALUES ( Licenses[ID] ), LicenseAppMap[LicenseItemId] ),
+            REMOVEFILTERS ( Applications )
+        ),
+        _LicFiltered
+    )
+VAR _All = UNION ( _ViaTech, _Direct )
+RETURN
+    IF (
+        _LicFiltered || _TechFiltered,
+        IF ( SELECTEDVALUE ( Applications[ID] ) IN _All, 1, 0 ),
+        1
+    )
+
+Impacted App Count =
+SUMX ( VALUES ( Applications[ID] ), [Is Impacted] )
+
+Impacted Critical Apps =
+CALCULATE ( [Impacted App Count], Applications[Criticality] = "Critical" )

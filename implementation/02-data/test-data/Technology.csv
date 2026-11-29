@@ -1,0 +1,5 @@
+TechID,ProductName,Vendor,TechType,Version,EndOfSupportDate,TechOwnerEmail,Standard,Remarks
+TEC-901,SQL Server Enterprise (Test),Microsoft,Database,2019,TODAY+150,{OWNER1},Approved,EoS within 180 days (F5/F6)
+TEC-902,Red Hat Enterprise Linux (Test),Red Hat,Operating System,8,TODAY+80,{OWNER2},Approved,EoS within 90 days (F6 urgent)
+TEC-903,Oracle Database (Test),Oracle,Database,19c,,{OWNER1},Tolerated,Used by 3 apps (T3)
+TEC-904,Public TLS Certificates (Test),DigiCert,Security,,,{OWNER2},Approved,

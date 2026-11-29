@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "attributes": {
+    "class": "=if(@currentField == 'Expired', 'sp-field-severity--blocked', if(@currentField == 'Renewal Planning', 'sp-field-severity--warning', if(@currentField == 'Renewal In Progress', 'sp-field-severity--low', if(@currentField == 'Renewed', 'sp-field-severity--good', if(@currentField == 'Active', 'sp-field-severity--good', if(@currentField == 'Will Not Renew', '', ''))))))"
+  },
+  "children": [
+    {
+      "elmType": "span",
+      "style": {
+        "padding": "0 4px"
+      },
+      "txtContent": "@currentField"
+    }
+  ]
+}

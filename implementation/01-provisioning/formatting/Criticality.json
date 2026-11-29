@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "attributes": {
+    "class": "=if(@currentField == 'Critical', 'sp-field-severity--blocked', if(@currentField == 'High', 'sp-field-severity--severeWarning', if(@currentField == 'Medium', 'sp-field-severity--warning', if(@currentField == 'Low', 'sp-field-severity--good', ''))))"
+  },
+  "children": [
+    {
+      "elmType": "span",
+      "style": {
+        "padding": "0 4px"
+      },
+      "txtContent": "@currentField"
+    }
+  ]
+}

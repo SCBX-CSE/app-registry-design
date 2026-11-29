@@ -10,6 +10,7 @@
 | Status | Draft |
 | Previous version | [v0.1](app_registry_design_v0.1.md) (24 Nov 2026). Changes from v0.1 are listed in [Appendix C](#appendix-c--changes-from-v01) |
 | Implementation plan | [`app_registry_implementation_breakdown_v0.2.md`](app_registry_implementation_breakdown_v0.2.md) |
+| Build assets | [`implementation/`](implementation/README.md): provisioning script, data template and import, flow build sheets, Power BI content |
 
 > **Platform decision (O9, closed 29 Nov 2026): Microsoft 365.** Everyone in the organization already uses M365, and Lists, Power Automate, and Power BI are confirmed in the SCBX subscription. JSM Assets was considered and not selected (§13.1).
 
@@ -270,7 +271,7 @@ erDiagram
 | `StartDate` | Date | ✔ | |
 | `ExpiryDate` | Date (indexed) | ✔ | Perpetual licenses: use the support end date |
 | `NoticePeriodDays` | Number | ✔ | Default 90. Vendor cancellation or notice requirement. Use 0 when there is none (e.g. certificates) |
-| `NoticeDeadline` | Calculated (Date) | | `=[ExpiryDate]-[NoticePeriodDays]`. Last day to cancel, change, or renegotiate |
+| `NoticeDeadline` | Calculated (Date) | | `=[ExpiryDate]-[NoticePeriodDays]`. Last day to cancel, change, or renegotiate. Used by views. Flows and Power BI calculate the same value from the two source columns |
 | `AutoRenew` | Yes/No | ✔ | |
 | `ContractRef` | Text | | PO / contract number (not sensitive) |
 | `LicenseOwner` | Person | ✔ | Accountable owner |
@@ -290,7 +291,7 @@ erDiagram
 
 | Column | Type | Req. | Notes |
 |---|---|:-:|---|
-| `Title` | Text (enforce unique values) | — | **Not required and hidden on the form.** F4 sets it to `{AppID}-{TechID}` |
+| `Title` | Text (indexed) | — | **Not required and hidden on the form.** F4 sets it to `{AppID}-{TechID}` and removes duplicates. Not enforced as unique, so that two rows saved before F4 runs don't collide on a blank title |
 | `Application` | Lookup → `Applications` (show `AppID`) | ✔ | |
 | `Technology` | Lookup → `Technology` (show `TechID`) | ✔ | |
 | `Environment` | Choice (multi) | | Prod / Non-Prod / DR |
@@ -306,7 +307,7 @@ If the pair already exists, F4 deletes the new row and tells the creator which r
 | `Ref_Units` | SCBX organization units | Unit Name, Unit Head |
 | `License_Financials` | **Restricted.** Cost and contract documents, one row per license (§8.3) | LicenseID (unique), AnnualCost (THB), ContractDoc (hyperlink to the restricted procurement library), Remarks |
 | `Notification_Log` | Audit of sent notifications and duplicate prevention | **LogKey** (indexed, unique), ItemID, ItemType, Threshold, Recipients, SentOn, FlowRunID |
-| `Config` | Thresholds, recipients, and counters without editing flows | Key, Value (see table below) |
+| `Config` | Thresholds, recipients, and counters without editing flows | `Title` (key), `ConfigValue`, `ConfigDescription` (see table below) |
 | `Registry Backups` (library) | **Restricted.** Monthly CSV export (§7.7) | — |
 
 **Config keys**
@@ -320,7 +321,8 @@ If the pair already exists, F4 deletes the new row and tells the creator which r
 | `NotifyMode` | `Test` until go-live, then `Live` | All flows. `Test` sends every message to the CCoE DL only |
 | `TestRecipient` | CCoE DL | All flows in test mode |
 | `EoSThresholdsDays` | `180,90` | F5, F6 |
-| `NextAppID`, `NextTechID`, `NextLicenseID` | Highest imported number | F4 |
+| `LastAppNo`, `LastTechNo`, `LastLicenseNo` | Highest number used (set by the import) | F4 |
+| `SiteUrl` | Registry site URL | Item links in messages, Power BI |
 
 ### 5.7 ID and naming conventions
 
@@ -330,7 +332,7 @@ If the pair already exists, F4 deletes the new row and tells the creator which r
 | Technology | `TEC-###` | TEC-014 |
 | License / Contract | `LIC-###` | LIC-027 |
 | Map entry | `{AppID}-{TechID}` | APP-001-TEC-014 |
-| Notification log key | `{ItemID}\|{Threshold}` or `{ItemID}\|EXPIRED\|{yyyy}-W{ww}` | LIC-027\|30, LIC-027\|EXPIRED\|2027-W02 |
+| Notification log key | `{ItemID}\|{Threshold}` or `{ItemID}\|EXPIRED\|W{Monday yyyy-MM-dd}` | LIC-027\|30, LIC-027\|EXPIRED\|W2027-01-04 |
 
 IDs are **never reused**. Retired records keep their ID and are filtered out by views.
 
@@ -429,12 +431,12 @@ flowchart TD
 
 | Rule | Detail |
 |---|---|
-| **Band rule** | A threshold is due when `Days` is **at or below** it and it has not been logged. The flow checks the log instead of testing exact equality, so a missed run does not skip a notification. If the flow misses several thresholds (for example a new record created at 20 days), it sends **only the lowest** due threshold and logs the higher ones as skipped. |
+| **Band rule** | A threshold is due when `Days` is **at or below** it and it has not been logged. The flow checks the log instead of testing exact equality, so a missed run does not skip a notification. If several thresholds are due at once (for example a new record created at 20 days), it sends **only the lowest** one. Higher thresholds are never sent afterwards, because Days only decreases. |
 | **NOTICE rule** | Applies only when `NoticePeriodDays + NoticeBufferDays > 90`, that is, when the notice deadline comes before the 90-day alert can warn of it. Due when `DaysToNotice ≤ NoticeBufferDays` (default 30) and `DaysToNotice ≥ 0`. For other items, the 90-day message states the notice deadline. |
 | **Status rules** | At the first alert (NOTICE or 90), set `RenewalStatus` to `Renewal Planning` if it is still `Active`. When `Days < 0` and status is Active, Renewal Planning, or Renewal In Progress, set status to `Expired`. |
 | **Write on change** | Update the item only if `ExpiryBand` or `RenewalStatus` changes. Over the life of a record this is about 6–8 updates, not one per day. |
 | **Dedup keys** | `{LicenseID}\|NOTICE`, `{LicenseID}\|90` … `{LicenseID}\|7`, `{LicenseID}\|EXPIRED` for the first expired message. |
-| **Expired repeat** | After the first expired message, repeat on **Mondays** with key `{LicenseID}\|EXPIRED\|{ISO year-week}` until the status changes to Renewed or Will Not Renew. |
+| **Expired repeat** | After the first expired message, repeat on **Mondays** with key `{LicenseID}\|EXPIRED\|W{Monday date}` until the status changes to Renewed or Will Not Renew. |
 | **Auto-renew wording** | When `AutoRenew = Yes`, the subject and body say "Auto-renews on {ExpiryDate}. Act before {NoticeDeadline} to cancel or change." |
 
 **Expression examples**
@@ -569,7 +571,7 @@ SharePoint Lists do not support column-level security, so cost data is kept out 
 | Licensing | **Pro for the author and every viewer** (A2, O1). Some key persons already have Pro. The author and backup Registry Admin get Pro by request, and other viewers are added on request. The refresh credential (service account) does not need Pro |
 | Audience without Pro | Owners and contributors use the Lists views (§6.1) in the Teams tab. CCoE receives the F5 weekly digest. The report is not shared with Power BI Free users, because they cannot open it |
 
-**Model:** star schema with `Applications`, `Technology`, `Licenses`, `Vendors`, and `Units` as dimensions, `App-Technology Map` as a bridge table, and a `Date` table related to `ExpiryDate`. Person columns are expanded to display name and email in Power Query. `License_Financials` is loaded only into the restricted cost report.
+**Model:** `Applications`, `Technology`, and `Licenses`, with `App-Technology Map` and `LicenseAppMap` (from `RelatedApplication`) as bridge tables, and a `Date` table related to `ExpiryDate`. Vendor and Unit names are merged into these tables as columns in Power Query. This avoids an ambiguous Vendor → Technology → Licenses path. Data is read through SharePoint REST, with person columns expanded to name and email and dates converted to the Bangkok calendar date. `License_Financials` is loaded only into the restricted cost report. Details: [`implementation/04-powerbi`](implementation/04-powerbi/README.md).
 
 ### 9.2 Key measures (DAX)
 
@@ -783,7 +785,7 @@ The service account (O2) is on the critical path. Flows can be built under a Reg
 | T16 | Owner edits only `LastReviewDate` | `NextReviewDate` = +365; one extra version only |
 | T17 | Duplicate App–Technology map row created | Row removed; creator notified; no failure alert |
 | T18 | Technical Owner account disabled in Entra (test user) | F6 sets `OwnerIssue`; Unit Head notified; Power BI shows it |
-| T19 | New license created 20 days before expiry | Only the 30-day notification is sent; 90/60 are logged as skipped |
+| T19 | New license created 20 days before expiry | Only the 30-day notification is sent; 90/60 are never sent |
 | T20 | Contributor attempts to delete an application | Denied; can set Lifecycle = Retired |
 
 ---
@@ -824,15 +826,21 @@ The service account (O2) is on the critical path. Flows can be built under a Reg
 
 Collect data in this format, then import it into Lists.
 
-**Sheet `Applications`:** `AppID | ApplicationName | Description | BusinessOwnerEmail | TechnicalOwnerEmail | SupportGroup | OwningUnit | Criticality | Lifecycle | HostingModel | CloudAccountRef | DataClassification | InternetFacing | RTO | RPO | DRAvailable`
+The template is [`implementation/02-data/AppRegistry_Data_Collection_Template.xlsx`](implementation/02-data/AppRegistry_Data_Collection_Template.xlsx). It has drop-downs and a field dictionary, and loads with `Import-AppRegistryData.ps1`.
 
-**Sheet `Technology`:** `TechID | ProductName | Vendor | TechType | Version | EndOfSupportDate | TechOwnerEmail`
+**Sheet `Units`:** `UnitName | UnitHeadEmail`
 
-**Sheet `Licenses`:** `LicenseID | Title | ItemType | TechID | Vendor | LicenseModel | Quantity | StartDate | ExpiryDate | NoticePeriodDays | AutoRenew | ContractRef | LicenseOwnerEmail | RenewalOwnerEmail | RenewalStatus`
+**Sheet `Vendors`:** `VendorName | AccountManager | SupportContact | Remarks`
+
+**Sheet `Applications`:** `AppID | ApplicationName | Description | BusinessOwnerEmail | TechnicalOwnerEmail | SupportGroup | OwningUnit | Criticality | Lifecycle | HostingModel | CloudAccountRef | DataClassification | InternetFacing | RTO | RPO | DRAvailable | ConsumingEntities | RepoURL | DocURL | GoLiveDate | RetirementDate | LastReviewDate | Remarks`
+
+**Sheet `Technology`:** `TechID | ProductName | Vendor | TechType | Version | EndOfSupportDate | TechOwnerEmail | Standard | Remarks`
+
+**Sheet `Licenses`:** `LicenseID | Title | ItemType | TechID | RelatedAppIDs | Vendor | LicenseModel | Quantity | StartDate | ExpiryDate | NoticePeriodDays | AutoRenew | ContractRef | LicenseOwnerEmail | RenewalOwnerEmail | RenewalStatus | Remarks`
 
 **Sheet `AppTechMap`:** `AppID | TechID | Environment | UsageNote`
 
-**Sheet `LicenseFinancials`** (collected from Procurement only, stored separately): `LicenseID | AnnualCostTHB | ContractDocLink`
+**Sheet `LicenseFinancials`** (collected from Procurement only, stored separately): `LicenseID | AnnualCostTHB | ContractDocLink | Remarks`
 
 Use data validation drop-downs matching the list choice values. Dates use the `yyyy-mm-dd` format. Pre-fill the Applications sheet from the existing SCBX Port application list so that owners only confirm and complete it.
 
@@ -876,4 +884,5 @@ The review findings (R1–R20) and how each was resolved are listed in the [impl
 | R19 | Plan revised to 5–6 weeks with W0 prerequisites and gates | §14 |
 | R20 | `CriticalityConfirmed` column and view; assumption A6 | §3, §5.2, §6.1 |
 | — | Added F7 backup flow, missed-threshold rule (T19), delete test (T20), JSM Assets comparison (§13.1) | §7.7, §7.1, §13.1, §14.1, §16 |
+| — | **29 Nov 2026 build update:** map key not enforced as unique (set by F4); Config columns and counter keys renamed; weekly expired key uses the Monday date; Power BI model merges Vendor/Unit names; Appendix A matches the template | §5.5, §5.6, §5.7, §7.1, §9.1, App. A |
 | — | **29 Nov 2026 update:** O9 closed (Microsoft 365). O1 closed: Pro for the author, backup admin, and agreed viewers; Lists views and digest for others | Header, §9.1, §13.1, §14, §15, §16 |

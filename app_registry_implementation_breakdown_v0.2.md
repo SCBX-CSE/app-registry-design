@@ -153,7 +153,7 @@ Estimates are for builder effort only. They do not include owners' time to fill 
 
 ## 5. Work Breakdown
 
-Each task follows the CSE Jira model: one **Epic** per section below, one **Task** per row, **Domain = Internal Improvement** (Improvement Area: Solution Ownership), and effort in person-days (no story points). IDs `AR-xx` are working IDs. Replace them with Jira keys when the tasks are created. "Design §" points to [design v0.2](app_registry_design_v0.2.md).
+Each task follows the CSE Jira model: one **Epic** per section below, one **Task** per row, **Domain = Internal Improvement** (Improvement Area: Solution Ownership), and effort in person-days (no story points). IDs `AR-xx` are working IDs. Replace them with Jira keys when the tasks are created. "Design §" points to [design v0.2](app_registry_design_v0.2.md). The build assets for E1–E5 (scripts, data template, flow build sheets, Power BI content) are in [`implementation/`](implementation/README.md).
 
 Roles: **RA** = CCoE Registry Admin, **MB** = M365 / Lists builder, **PA** = Power Automate builder, **BI** = Power BI builder, **SEC** = Security, **IAM** = Identity team, **PROC** = Procurement, **AO** = Application Owners.
 

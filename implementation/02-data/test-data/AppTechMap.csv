@@ -1,0 +1,7 @@
+AppID,TechID,Environment,UsageNote
+APP-901,TEC-903,Prod;DR,Primary DB
+APP-902,TEC-903,Prod,Reporting DB
+APP-903,TEC-903,Prod,Config store
+APP-901,TEC-902,Prod;DR,App servers
+APP-904,TEC-901,Prod,Legacy DB
+APP-905,TEC-901,Prod;Non-Prod,Staging DB

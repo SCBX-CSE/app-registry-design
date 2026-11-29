@@ -1,0 +1,11 @@
+LicenseID,Title,ItemType,TechID,RelatedAppIDs,Vendor,LicenseModel,Quantity,StartDate,ExpiryDate,NoticePeriodDays,AutoRenew,ContractRef,LicenseOwnerEmail,RenewalOwnerEmail,RenewalStatus,Remarks
+LIC-901,T1 RHEL subscription 89 days,Software License,TEC-902,,Red Hat,Subscription,10,TODAY-276,TODAY+89,30,No,PO-T1,{OWNER1},{OWNER2},Active,T1: 90-day alert once; status to Renewal Planning
+LIC-902,T2 RHEL support 61 days,Support & Maintenance,TEC-902,,Red Hat,Subscription,10,TODAY-304,TODAY+61,30,No,PO-T2,{OWNER1},{OWNER2},Active,T2: run F1 then set expiry to TODAY+58 and run again
+LIC-903,T3 Oracle support 25 days,Support & Maintenance,TEC-903,,Oracle,Per-core,8,TODAY-340,TODAY+25,30,No,PO-T3,{OWNER1},{OWNER2},Active,T3: lists APP-901 (Critical) APP-902 APP-903
+LIC-904,T4 Renewed item 10 days,Software License,TEC-901,,Microsoft,Per-core,4,TODAY-355,TODAY+10,30,No,PO-T4,{OWNER1},{OWNER2},Renewed,T4: no notifications
+LIC-905,T5 Expired certificate,SSL-TLS Certificate,TEC-904,APP-901,DigiCert,Other,1,TODAY-368,TODAY-3,0,No,PO-T5,{OWNER1},{OWNER2},Active,T5/T12: first expired alert then weekly on Mondays; status to Expired
+LIC-906,T10 Enterprise agreement 120-day notice,Software License,TEC-901,,Microsoft,Enterprise,1,TODAY-215,TODAY+150,120,No,PO-T10,{OWNER1},{OWNER2},Active,T10: NOTICE alert (notice deadline TODAY+30)
+LIC-907,T13 SaaS auto-renew,SaaS Subscription,TEC-901,,Microsoft,Per-user,50,TODAY-305,TODAY+60,30,Yes,PO-T13,{OWNER1},{OWNER2},Active,T13: auto-renew wording
+LIC-908,T19 Late entry 20 days,Software License,TEC-901,,Microsoft,Per-core,2,TODAY-345,TODAY+20,30,No,PO-T19,{OWNER1},{OWNER2},Active,T19: only the 30-day alert is sent
+LIC-909,T11 Same band 45 days,Software License,TEC-902,,Red Hat,Subscription,5,TODAY-320,TODAY+45,30,No,PO-T11,{OWNER1},{OWNER2},Active,T11: no new versions while band stays <=60
+LIC-910,Healthy domain,Domain,,APP-903,DigiCert,Other,1,TODAY-165,TODAY+200,30,Yes,PO-H1,{OWNER1},{OWNER2},Active,Healthy: no alert; no TechID allowed for Domain
