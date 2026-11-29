@@ -566,7 +566,8 @@ SharePoint Lists do not support column-level security, so cost data is kept out 
 | Refresh | Daily 09:00 (after F1 completes). Refresh failure emails to Registry Admins |
 | Workspace | `CCoE – App Registry` (dedicated workspace with Entra ID group access) |
 | Credentials | Service account (OAuth) |
-| Licensing | Pro for the author and every viewer, or Fabric F64+ capacity (A2, O1) |
+| Licensing | **Pro for the author and every viewer** (A2, O1). Some key persons already have Pro. The author and backup Registry Admin get Pro by request, and other viewers are added on request. The refresh credential (service account) does not need Pro |
+| Audience without Pro | Owners and contributors use the Lists views (§6.1) in the Teams tab. CCoE receives the F5 weekly digest. The report is not shared with Power BI Free users, because they cannot open it |
 
 **Model:** star schema with `Applications`, `Technology`, `Licenses`, `Vendors`, and `Units` as dimensions, `App-Technology Map` as a bridge table, and a `Date` table related to `ExpiryDate`. Person columns are expanded to display name and email in Power Query. `License_Financials` is loaded only into the restricted cost report.
 
@@ -750,7 +751,7 @@ The detailed breakdown is in [`app_registry_implementation_breakdown_v0.2.md`](a
 
 | Phase | Weeks | Activities | Exit gate |
 |---|---|---|---|
-| **P0 — Prepare** | W0 | Close O1, O3, O4, O8. Request the service account (O2). Send the data collection template | G0: decisions recorded, service account requested |
+| **P0 — Prepare** | W0 | Close O3, O4, O8. Request the service account (O2) and Power BI Pro licenses. Send the data collection template | G0: decisions recorded, service account and Pro licenses requested |
 | **P1 — Foundation** | W1 | Site, groups, lists, views, forms, Config | G1: lists reviewed by CCoE |
 | **P2 — Data** | W1–W3 | Clean, assign IDs, import, validate | G2: 50 apps loaded, average completeness ≥ 80% |
 | **P3 — Automate** | W2–W3 | F1, F2, F4–F7 in test mode | G3: flow tests pass, notifications to CCoE only |
@@ -799,7 +800,7 @@ The service account (O2) is on the critical path. Flows can be built under a Reg
 | Version history lost to automation updates | Audit trail incomplete | Write-on-change rule; 500 versions |
 | Cost or contract data exposed | Confidentiality breach | Separate restricted `License_Financials` list. Sensitivity label |
 | Scope creep toward a full CMDB | Lists become unmanageable | Exit criteria in §13. Change control through CCoE |
-| Licensing assumption incorrect | Unplanned cost | Lists, Power Automate, and Power BI confirmed in the subscription. Confirm the Power BI license type for viewers before the report is shared (O1) |
+| Report viewers without Power BI Pro | Management cannot open the report | Viewer list agreed before sharing; Pro requested for viewers who need it (O1); Lists views and digest for everyone else |
 
 ---
 
@@ -807,7 +808,7 @@ The service account (O2) is on the critical path. Flows can be built under a Reg
 
 | # | Item | Owner | Due |
 |---|---|---|---|
-| O1 | **Partly closed (29 Nov 2026):** Lists, Power Automate, and Power BI are in the SCBX subscription. **Still to confirm:** whether viewers have Power BI **Pro** (included in M365 E5) or only Power BI Free, and the number of viewers. Free users cannot open shared reports unless the workspace is on Fabric F64+ capacity | M365 Admin | End W0 |
+| O1 | **Closed (29 Nov 2026):** Lists, Power Automate, and Power BI are in the SCBX subscription. Some key persons already have Power BI Pro. Pro licenses are requested for the report author and backup Registry Admin, and for any agreed viewer who does not have one. Staff without Pro use the Lists views and the weekly digest (§9.1) | M365 Admin / CCoE Lead | Closed |
 | O2 | Provision service account `svc-appregistry`: licensed mailbox, Teams license and membership of the alerts team, Conditional Access / MFA approach per SCBX standard | IAM | End W1 |
 | O3 | Confirm data classification of the registry and the sensitivity label | Security | End W0 |
 | O4 | Confirm cost data approach: Option A (`License_Financials`, default) or Option B (§8.3) | CCoE Lead / Procurement | End W0 |
@@ -875,4 +876,4 @@ The review findings (R1–R20) and how each was resolved are listed in the [impl
 | R19 | Plan revised to 5–6 weeks with W0 prerequisites and gates | §14 |
 | R20 | `CriticalityConfirmed` column and view; assumption A6 | §3, §5.2, §6.1 |
 | — | Added F7 backup flow, missed-threshold rule (T19), delete test (T20), JSM Assets comparison (§13.1) | §7.7, §7.1, §13.1, §14.1, §16 |
-| — | **29 Nov 2026 update:** O9 closed (Microsoft 365); O1 partly closed (Lists, Power Automate, Power BI confirmed in subscription) | Header, §13.1, §14, §15, §16 |
+| — | **29 Nov 2026 update:** O9 closed (Microsoft 365). O1 closed: Pro for the author, backup admin, and agreed viewers; Lists views and digest for others | Header, §9.1, §13.1, §14, §15, §16 |

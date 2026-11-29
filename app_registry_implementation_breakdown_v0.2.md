@@ -23,7 +23,7 @@ The main changes are:
 - cost data is in a **restricted list**;
 - there is a new **monthly owner check** (F6) and **backup export** (F7).
 
-**Platform decided (O9, 29 Nov 2026): Microsoft 365.** Everyone in the organization already uses M365, and Lists, Power Automate, and Power BI are confirmed in the subscription. JSM Assets was considered and not selected (design §13.1). The remaining licensing question is whether dashboard viewers have Power BI Pro (O1).
+**Platform decided (O9, 29 Nov 2026): Microsoft 365.** Everyone in the organization already uses M365, and Lists, Power Automate, and Power BI are confirmed in the subscription. JSM Assets was considered and not selected (design §13.1). Power BI Pro is requested for the report author, the backup admin, and any agreed viewer who doesn't already have it (O1 closed). Staff without Pro use the Lists views and the weekly digest.
 
 Plan: **about 5–6 weeks elapsed, about 34 person-days of builder effort** (§4).
 
@@ -79,7 +79,7 @@ From design §16. Build tasks that depend on them are marked in §5.
 | # | Decision / prerequisite | Owner | Blocks | Target |
 |---|---|---|---|---|
 | O9 | ~~Platform~~ **Closed 29 Nov 2026: Microsoft 365** | CCoE Lead | — | Closed |
-| O1 | **Partly closed:** Lists, Power Automate, Power BI confirmed in subscription. Still open: Power BI Pro vs Free for viewers, and viewer count | M365 Admin | AR-50, sharing the report | End W0 |
+| O1 | ~~Licensing~~ **Closed 29 Nov 2026:** Pro for author, backup admin, and agreed viewers (by request, AR-05); Lists views and digest for others | CCoE Lead | — | Closed |
 | O2 | Service account: mailbox, Teams license and membership, Conditional Access | IAM | E4 (final ownership) | End W1 |
 | O3 | Data classification and sensitivity label | Security | AR-11 | End W0 |
 | O4 | Cost data Option A (default) or B | CCoE Lead / Procurement | AR-13 | End W0 |
@@ -96,7 +96,7 @@ From design §16. Build tasks that depend on them are marked in §5.
 
 | Phase | Weeks | Goal | Exit gate |
 |---|---|---|---|
-| **P0 — Prepare** | W0 | Decisions, accounts, data request sent | **G0:** O1, O3, O4, O8 closed; O2 requested |
+| **P0 — Prepare** | W0 | Decisions, accounts, licenses, data request sent | **G0:** O3, O4, O8 closed; O2 and Pro licenses requested |
 | **P1 — Foundation** | W1 | Site, groups, all lists, views, forms | **G1:** Lists reviewed by CCoE; test data entered by hand |
 | **P2 — Data** | W1–W3 | Clean, load, and validate initial data | **G2:** 50 apps loaded, average completeness ≥ 80%, licenses loaded |
 | **P3 — Automate** | W2–W3 | Flows F1, F2, F4–F7 in test mode | **G3:** Flow tests pass with notifications to CCoE only |
@@ -136,7 +136,7 @@ Dates are indicative, starting Monday 7 Dec 2026. Shift them to your actual star
 
 | Epic | Person-days | Main role |
 |---|---:|---|
-| E0 Prepare & decide | 2.5 | CCoE Lead |
+| E0 Prepare & decide | 2.75 | CCoE Lead |
 | E1 Foundation (site, security, lists) | 4.5 | Registry Admin / M365 builder |
 | E2 User experience (views, formatting, forms) | 2.5 | M365 builder |
 | E3 Data collection & load | 5.5 | Registry Admin + owners |
@@ -162,9 +162,10 @@ Roles: **RA** = CCoE Registry Admin, **MB** = M365 / Lists builder, **PA** = Pow
 | ID | Task | Design § | Role | PD | Depends | Acceptance criteria |
 |---|---|---|---|---:|---|---|
 | AR-01 | Kick-off: confirm scope, RACI, and this plan with CCoE Lead; name 2–3 Registry Admins | §2, §12.1 | RA | 0.5 | — | Plan approved; admins named |
-| AR-02 | Drive O1 (Power BI viewer licensing), O3, O4, O6, O8 to closure; record outcomes in the design | §16 | RA | 1.0 | AR-01 | Each decision recorded with owner and date |
+| AR-02 | Drive O3, O4, O6, O8 to closure; record outcomes in the design | §16 | RA | 1.0 | AR-01 | Each decision recorded with owner and date |
 | AR-03 | Update CSE Jira Operating Model §5.2 and §14.3: registry = application register; registry owns reminders | §10 | CSE Team Lead | 0.5 | O8 | Jira model updated and reviewed |
 | AR-04 | Request service account `svc-appregistry`: mailbox, Teams license and alerts-team membership, Power Automate, Power BI if needed, Conditional Access | §3 C2, §8.2, O2 | RA → IAM | 0.5 | AR-01 | Account signs in to SharePoint, Outlook, Teams, Power Automate; CA approved by Security |
+| AR-05 | Agree the report viewer list with CCoE Lead; check who already has Power BI Pro; request Pro for the report author, the backup Registry Admin, and viewers without it | §9.1, O1 | RA → M365 Admin | 0.25 | AR-01 | Author has Pro before AR-50; every agreed viewer has Pro before the report is shared (AR-73) |
 
 ### E1 — Foundation: Site, Security, Lists
 
@@ -216,7 +217,7 @@ All flows follow the common rules in design §7: built in a solution with connec
 
 | ID | Task | Design § | Role | PD | Depends | Acceptance criteria |
 |---|---|---|---|---:|---|---|
-| AR-50 | Workspace with group access; SharePoint List 2.0 connector with service-account credentials | §9.1 | BI | 0.5 | O1, AR-34 | Refresh succeeds |
+| AR-50 | Workspace with group access; SharePoint List 2.0 connector with service-account credentials | §9.1 | BI | 0.5 | AR-05, AR-34 | Refresh succeeds |
 | AR-51 | Star schema, Person columns expanded, Date table, bridge on Map; financials only in the restricted report | §9.1 | BI | 1.0 | AR-50 | Relationships validated |
 | AR-52 | Measures, including `Today BKK`, `Notice Due 60d`, `Owner Issues` | §9.2 | BI | 0.75 | AR-51 | T9 passes when checked at 06:30 Bangkok time |
 | AR-53 | Pages 1–5 | §9.3 | BI | 1.75 | AR-52 | CCoE Lead review; Impact page shows all apps for a selected license |
@@ -274,7 +275,7 @@ Test cases T1–T20 are in design v0.2 §14.1. T10–T20 cover the review fixes:
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Viewers have only Power BI Free (O1) | Management cannot open the report | Confirm in W0. If needed, license only the key viewers with Pro, and share Lists views in the Teams tab with everyone else |
+| Pro license requests not approved in time | Report author cannot publish; viewers cannot open the report | Request in W0 (AR-05). Build in Power BI Desktop meanwhile; publish when the license arrives. Lists views and digest cover the gap |
 | Service account provisioning is slow (O2) | Flows can't run under the right owner | Build under an Admin account in the solution; re-point connection references when ready |
 | Owners don't return data in time | Registry launches incomplete | Pre-fill from the SCBX Port list; owners only confirm; escalate via Unit Heads in W2 |
 | License data scattered across Procurement and owners | Low expiry coverage at launch | Load certificates and the top-20 contracts by value first; others in a second wave |
