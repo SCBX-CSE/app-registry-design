@@ -21,7 +21,7 @@ Build **four flows** with the same skeleton:
 | Trigger condition (Settings → Trigger conditions) | `@not(equals(toLower(triggerOutputs()?['body/Editor/Email']), 'svc-appregistry@scbx.com'))` |
 | Concurrency control (Settings) | **On, Degree of parallelism = 1** (R4: IDs are never handed out twice) |
 
-Write the email of the **connection account** in the trigger condition, in lower case. While you build the flows under your own account, put your own email there. Change it to the service account when you switch the connection references. Otherwise the flow triggers on its own updates.
+After a package import, **re-select the site and list in the trigger**: triggers can't use the `SiteUrl` Compose. Write the email of the **connection account** in the trigger condition, in lower case. While you build the flows under your own account, put your own email there. Change it to the service account when you switch the connection references. Otherwise the flow triggers on its own updates.
 
 ## Variables (top level, before `Scope Try`)
 

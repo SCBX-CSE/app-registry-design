@@ -44,7 +44,8 @@ For each open license (status not Renewed or Will Not Renew), the flow does the 
 | B9 | `Get items Licenses` | SharePoint · Get items | List `Licenses & Contracts` · Filter Query `RenewalStatus ne 'Renewed' and RenewalStatus ne 'Will Not Renew'` · Top Count `5000` · Settings → **Pagination On, threshold 5000** |
 | B10 | `Get items Map` | SharePoint · Get items | List `App-Technology Map` · Top Count `5000` · Pagination On 5000 |
 | B11 | `Get items Apps` | SharePoint · Get items | List `Applications` · Filter Query `Lifecycle ne 'Retired'` · Top Count `5000` · Pagination On 5000 |
-| B12 | `For each license` | Apply to each | `body('Get_items_Licenses')?['value']` (concurrency **off**) |
+| B12a | `Needs evaluation` | Filter array | From `body('Get_items_Licenses')?['value']` · `@or(lessOrEquals(formatDateTime(convertFromUtc(item()?['ExpiryDate'], 'SE Asia Standard Time'), 'yyyy-MM-dd'), formatDateTime(addDays(outputs('Today'), max(outputs('MaxThreshold'), add(int(coalesce(item()?['NoticePeriodDays'], 0)), outputs('NoticeBuffer')))), 'yyyy-MM-dd')), not(equals(coalesce(item()?['ExpiryBand']?['Value'], 'Healthy'), 'Healthy')))`. This keeps only licenses inside the alert window, or whose stored band isn't Healthy (so a band is reset after an expiry date is moved). One action instead of ~25 per healthy license, which keeps F1 inside the daily request limit (Common §10) |
+| B12 | `For each license` | Apply to each | `body('Needs_evaluation')` (concurrency **off**) |
 
 In the expressions below, **`L`** is short for `items('For_each_license')`. Type the full form.
 
@@ -178,9 +179,9 @@ G13 adaptive card:
 
 ## Notes
 
-- **Run time:** about 1–3 seconds per license, so under 10 minutes for 300 licenses. Most of that is the log lookups on alert days.
+- **Run time and requests:** only licenses inside their alert window enter the loop (B12a). A typical day evaluates 20–60 licenses at about 25 actions each, in a few minutes.
 - **Changing thresholds:** `ExpiryThresholds` in Config can be changed without editing the flow, but the `ExpiryBand` choice values must contain a `≤<n>` value for each threshold.
-- **Healthy items** are evaluated too, so their band is correct, but they cause no write until the band changes.
+- **Healthy items** outside the alert window are skipped by B12a. Their stored band stays `Healthy`, which is correct.
 - **Go-live:** test-mode runs also write `Notification_Log` and set statuses. On the production site, keep F1 **off** until go-live (AR-73). If it ran in test mode there, delete the `Notification_Log` items before switching `NotifyMode` to `Live`, so real owners get their first alerts.
 - **Renewal:** when an owner sets a record to `Renewed` or `Will Not Renew`, the record drops out of B9 and no further notifications are sent (T4).
 

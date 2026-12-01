@@ -4,7 +4,7 @@ Build the flows in this order (breakdown E4). Each sheet gives the trigger, ever
 
 | Order | Sheet | Flow(s) | Effort |
 |---|---|---|---|
-| 1 | [00-Common-Setup-and-Patterns.md](00-Common-Setup-and-Patterns.md) | Solution, environment variables, connection references, shared patterns | 0.5 PD |
+| 1 | [00-Common-Setup-and-Patterns.md](00-Common-Setup-and-Patterns.md) | Site address Composes, package export/import, shared patterns, request limits | 0.5 PD |
 | 2 | [F4-Record-Maintenance.md](F4-Record-Maintenance.md) | F4a–F4d | 1.5 PD |
 | 3 | [F1-Daily-Expiry-and-Notice.md](F1-Daily-Expiry-and-Notice.md) | F1 | 3.5 PD (incl. message content) |
 | 4 | [F2-Weekly-Review-Reminder.md](F2-Weekly-Review-Reminder.md) | F2 | 0.5 PD |
@@ -20,13 +20,17 @@ Build F4 first. The other flows rely on IDs and completeness being maintained, a
 - `Config.NotifyMode = Test` and `Config.TestRecipient` = your email or the CCoE DL.
 - `Config.AlertsTeamId` / `AlertsChannelId` set, and your account (later the service account) is a member of that team.
 
-## Switching to the service account (O2)
+## Moving flows to the SCBX tenant and to the service account (O2)
 
-1. Create connections signed in as `svc-appregistry` (SharePoint, Office 365 Outlook, Microsoft Teams, Office 365 Users).
-2. Solution → **Connection references** → point each one to the service-account connection.
-3. In F4a–F4d, change the trigger condition email to the service account.
-4. Add the service account as **co-owner** of every flow, and keep a Registry Admin as co-owner.
+Default route: build in the test tenant as plain flows, then **export them as packages** (Common §1, Route A).
+
+1. In the test tenant, export each flow: *My flows* → ⋯ → *Export* → **Package (.zip)**.
+2. Sign in to Power Automate in the SCBX tenant **as `svc-appregistry`** (or as yourself until it exists). Then go to *My flows* → *Import* → **Import package (Legacy)** → choose or create a connection for each connector.
+3. In every flow, set the `SiteUrl` and `SiteRel` Composes to the SCBX site. In F4a–F4d, re-select site and list in the trigger, and set the trigger-condition email to the account that owns the connections.
+4. Share each flow with a Registry Admin as **co-owner**.
 5. Re-run the smoke tests: F4 (T15), F1 (T1), and one failure alert.
+
+If the SCBX environment supports solutions (Dataverse), Route B works too. Switch connection references instead of re-importing.
 
 ## Go-live (AR-73)
 

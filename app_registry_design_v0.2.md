@@ -819,6 +819,7 @@ The service account (O2) is on the critical path. Flows can be built under a Reg
 | O7 | Confirm which Jira instance(s) carry the App ID field: SCBX Support JSM, CSE Jira Software, or both | Support Lead / CSE Team Lead | End W2 |
 | O8 | Confirm the registry is the CSE application register and the only source of expiry reminders; update CSE Jira Operating Model §5.2 and §14.3 | CSE Team Lead | End W0 |
 | O9 | ~~Platform decision: M365 or JSM Assets~~ **Closed 29 Nov 2026: Microsoft 365** (§13.1) | CCoE Lead | Closed |
+| O10 | ~~Build route~~ **Closed 1 Dec 2026: no PowerShell.** Lists are created by the F0 setup flow (SharePoint REST through the standard "Send an HTTP request to SharePoint" action, run as a site owner) and data is loaded by the F8 Excel import flow. Both are built in a test tenant and moved as flow packages. No app registration or admin consent is needed | CCoE Lead | Closed |
 
 ---
 
@@ -884,5 +885,6 @@ The review findings (R1–R20) and how each was resolved are listed in the [impl
 | R19 | Plan revised to 5–6 weeks with W0 prerequisites and gates | §14 |
 | R20 | `CriticalityConfirmed` column and view; assumption A6 | §3, §5.2, §6.1 |
 | — | Added F7 backup flow, missed-threshold rule (T19), delete test (T20), JSM Assets comparison (§13.1) | §7.7, §7.1, §13.1, §14.1, §16 |
+| — | **1 Dec 2026 update:** O10 closed (no-PowerShell build route: F0 setup flow, F8 import flow, flows moved as packages with site-address Composes) | §16, `implementation/` |
 | — | **29 Nov 2026 build update:** map key not enforced as unique (set by F4); Config columns and counter keys renamed; weekly expired key uses the Monday date; Power BI model merges Vendor/Unit names; Appendix A matches the template | §5.5, §5.6, §5.7, §7.1, §9.1, App. A |
 | — | **29 Nov 2026 update:** O9 closed (Microsoft 365). O1 closed: Pro for the author, backup admin, and agreed viewers; Lists views and digest for others | Header, §9.1, §13.1, §14, §15, §16 |

@@ -1,5 +1,9 @@
 # 01 — Provisioning (site, lists, views, permissions)
 
+> **Two routes, same result.**
+> - **No PowerShell:** the **F0 setup flow** in [`setup-flow/`](setup-flow/README.md). It needs no app registration or admin consent and runs as you (site owner). **This is the route for SCBX.**
+> - **PowerShell:** `Provision-AppRegistry.ps1` (below). It needs PnP PowerShell and an Entra app registration.
+
 `Provision-AppRegistry.ps1` builds design v0.2 §5, §6 and §8 on an existing SharePoint site. It covers breakdown tasks AR-11 to AR-15 and AR-20 to AR-21.
 
 > **Run it against a test site first** (for example `SCBX-AppRegistry-Test`). The script has not been run against a live tenant yet. Fix any error on the test site, then run it on the production site. It is idempotent: re-running it skips anything that already exists.

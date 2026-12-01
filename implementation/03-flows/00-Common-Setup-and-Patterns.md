@@ -1,6 +1,6 @@
 # 00 — Common setup and patterns (read first)
 
-Every flow sheet (F1, F2, F4–F7) uses the setup and patterns on this page. Design reference: v0.2 §7.
+Every flow sheet (F0, F1, F2, F4–F8) uses the setup and patterns on this page. Design reference: v0.2 §7.
 
 Conventions in the sheets:
 
@@ -9,22 +9,32 @@ Conventions in the sheets:
 - Inside tables, a pipe character is shown as `\|` because of Markdown. **Type a plain `|`** in Power Automate.
 - Use the **classic designer** if the new designer hides a setting (Settings → toggle "New designer" off).
 
-## 1. Solution, environment variables, connection references (AR-40)
+## 1. Site address and how flows move between tenants (AR-40)
 
-1. Go to make.powerautomate.com → *Solutions* → **New solution**. Name `SCBX App Registry`, publisher `CCoE` (prefix `appreg`).
-2. In the solution, add **environment variables** (*New → More → Environment variable*, data type *Text*):
+Two ways to build and move the flows. **Route A is the default**, because it works in a Business Basic test tenant and in an environment without Dataverse.
 
-| Display name | Name | Example value |
+### Route A: plain flows + legacy package export (default)
+
+1. Build each flow under **My flows** (not in a solution).
+2. Make the **first two actions** of every flow (after the trigger) two Composes. Every sheet's `SiteUrl` and `SiteRel` mean these Composes:
+
+| Action | Type | Value |
 |---|---|---|
-| Registry Site URL | `appreg_SiteUrl` | `https://<tenant>.sharepoint.com/sites/SCBX-AppRegistry` |
-| Registry Site Relative URL | `appreg_SiteRelUrl` | `/sites/SCBX-AppRegistry` |
+| `SiteUrl` | Compose | `https://<tenant>.sharepoint.com/sites/SCBX-AppRegistry` |
+| `SiteRel` | Compose | `/sites/SCBX-AppRegistry` |
 
-   In flows they appear in dynamic content under *Environment variables*. In expressions, write them as `parameters('Registry Site URL (appreg_SiteUrl)')`. The sheets abbreviate these to **`SiteUrl`** and **`SiteRel`**.
+   In expressions, write them as `outputs('SiteUrl')` and `outputs('SiteRel')`. Where a sheet writes `@{SiteRel}`, type `@{outputs('SiteRel')}`.
+3. In every SharePoint action, set **Site Address** with *Enter custom value* → `outputs('SiteUrl')`. Set **List Name** with *Enter custom value* → the list's display name (for example `Licenses & Contracts`). Column names then don't appear in dynamic content. That's expected, because the sheets use expressions such as `item()?['ExpiryDate']`.
+4. **Moving to the SCBX tenant:** in the test tenant, go to *My flows* → flow → *Export* → **Package (.zip)**. In the SCBX tenant, go to *My flows* → *Import* → **Import package (Legacy)** → upload → for each connection, *Select during import* → choose or create your connection → *Import*. Then:
+   - edit the two Composes to the SCBX site;
+   - **F4a–F4d only:** re-select the site and list in the **trigger**, because triggers can't use the Compose;
+   - **Excel actions (F8):** re-select Location, Library and File;
+   - **Teams actions:** the Team and Channel come from Config, so nothing changes.
+5. **Run as the service account:** import the packages while signed in as `svc-appregistry`, so it owns the flows and their connections. Then add a Registry Admin as **co-owner** (flow → *Share*). If the service account isn't ready yet, import under your own account and repeat the import later as the service account.
 
-3. Create every flow **inside the solution** (*New → Automation → Cloud flow*). This creates **connection references** for SharePoint, Office 365 Outlook, Microsoft Teams, and Office 365 Users.
-   - Build with your own account first.
-   - When the service account is ready (O2): *Solution → Connection references → edit each* → pick a connection signed in as `svc-appregistry`. Then add the service account as a flow **co-owner**. Nothing needs to be rebuilt.
-4. Use the environment variable for **Site Address** in every SharePoint action (*Enter custom value → SiteUrl*). Use list names as they appear in the drop-down.
+### Route B: solution with environment variables (when the environment has Dataverse)
+
+Create a solution `SCBX App Registry` (publisher `CCoE`, prefix `appreg`). Add the Text environment variables `appreg_SiteUrl` and `appreg_SiteRelUrl`, and create the flows inside it. Use the environment variables wherever this pack says `SiteUrl` and `SiteRel`. Export and import the solution as a whole, and switch connection references to the service account in the target. Solutions can move across tenants, but the target environment must have Dataverse.
 
 ## 2. Flow skeleton (every scheduled flow)
 
@@ -160,3 +170,16 @@ The connection account must be a member of that team (O2).
 concat(outputs('Config')?['SiteUrl'], '/Lists/Licenses/DispForm.aspx?ID=', <ID>)
 concat(outputs('Config')?['SiteUrl'], '/Lists/Applications/EditForm.aspx?ID=', <ID>)
 ```
+
+## 10. Daily request limit (Microsoft 365 licenses)
+
+Flows owned by a user with a Microsoft 365 license (E3, E5, Business Basic) can make about **6,000 Power Platform requests per 24 hours**. **Every action run counts**, including Compose, Condition, loops, retries and pagination. The flows are designed to stay below this:
+
+| Flow | Typical daily actions |
+|---|---|
+| F1 | 150–1,500. Only licenses that need evaluation enter the loop (F1 step B12a) |
+| F4a–d | about 15 per edited item |
+| F2, F5, F6, F7 | weekly or monthly, a few hundred each |
+| F0, F8 | one-off. Run F8 per sheet, and Licenses in batches of about 200 |
+
+If the service account approaches the limit, flows slow down (throttling) rather than fail. To check usage, go to the Power Platform admin center → *Analytics* → *Power Automate* → usage, or ask the M365 admin. If it becomes a problem, a **Power Automate Process** license on the service account removes the concern.

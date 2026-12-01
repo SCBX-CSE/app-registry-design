@@ -25,7 +25,9 @@ The main changes are:
 
 **Platform decided (O9, 29 Nov 2026): Microsoft 365.** Everyone in the organization already uses M365, and Lists, Power Automate, and Power BI are confirmed in the subscription. JSM Assets was considered and not selected (design §13.1). Power BI Pro is requested for the report author, the backup admin, and any agreed viewer who doesn't already have it (O1 closed). Staff without Pro use the Lists views and the weekly digest.
 
-Plan: **about 5–6 weeks elapsed, about 34 person-days of builder effort** (§4).
+Plan: **about 5–6 weeks elapsed, about 36 person-days of builder effort** (§4).
+
+**Build route (O10, 1 Dec 2026): no PowerShell.** The PnP app registration is unlikely to be approved. Lists are created by the **F0 setup flow** and data is loaded by the **F8 import flow**. Both are built and tested in a personal Business Basic test tenant, then moved to SCBX as flow packages. Permissions are set by hand (AR-16, AR-36).
 
 ---
 
@@ -79,6 +81,7 @@ From design §16. Build tasks that depend on them are marked in §5.
 | # | Decision / prerequisite | Owner | Blocks | Target |
 |---|---|---|---|---|
 | O9 | ~~Platform~~ **Closed 29 Nov 2026: Microsoft 365** | CCoE Lead | — | Closed |
+| O10 | ~~Build route~~ **Closed 1 Dec 2026: no PowerShell** (F0 setup flow + F8 import flow, packages from a test tenant) | CCoE Lead | — | Closed |
 | O1 | ~~Licensing~~ **Closed 29 Nov 2026:** Pro for author, backup admin, and agreed viewers (by request, AR-05); Lists views and digest for others | CCoE Lead | — | Closed |
 | O2 | Service account: mailbox, Teams license and membership, Conditional Access | IAM | E4 (final ownership) | End W1 |
 | O3 | Data classification and sensitivity label | Security | AR-11 | End W0 |
@@ -137,15 +140,15 @@ Dates are indicative, starting Monday 7 Dec 2026. Shift them to your actual star
 | Epic | Person-days | Main role |
 |---|---:|---|
 | E0 Prepare & decide | 2.75 | CCoE Lead |
-| E1 Foundation (site, security, lists) | 4.5 | Registry Admin / M365 builder |
+| E1 Foundation (site, security, lists) | 5.5 | Registry Admin / M365 builder |
 | E2 User experience (views, formatting, forms) | 2.5 | M365 builder |
-| E3 Data collection & load | 5.5 | Registry Admin + owners |
+| E3 Data collection & load | 6.75 | Registry Admin + owners |
 | E4 Automation (F1, F2, F4–F7) | 8.0 | Power Automate builder |
 | E5 Reporting (Power BI) | 4.5 | Power BI builder |
 | E6 Jira integration & alignment | 1.0 | CSE Team Lead / Jira Admin |
 | E7 Test, security & go-live | 3.75 | Registry Admin + QA |
 | E8 Hypercare & handover | 1.5 | Registry Admin |
-| **Total** | **≈ 34** | |
+| **Total** | **≈ 36** | |
 
 Estimates are for builder effort only. They do not include owners' time to fill in data (about 0.5 hour per application).
 
@@ -177,6 +180,7 @@ Roles: **RA** = CCoE Registry Admin, **MB** = M365 / Lists builder, **PA** = Pow
 | AR-13 | Create `License_Financials` with broken inheritance (Finance + Admins), or skip if O4 = Option B | §5.6, §8.3 | MB | 0.5 | AR-12, O4 | Contributor cannot open the list |
 | AR-14 | Create `Ref_Vendors`, `Ref_Units`, `Config` (all keys in §5.6, `NotifyMode=Test`), `Notification_Log` (unique indexed `LogKey`; service account write only), `Registry Backups` library (restricted) | §5.6 | MB | 0.5 | AR-11 | Config seeded; Log not editable by Contributors |
 | AR-15 | Custom permission level **Contribute without delete** for Contributors | §8.1, §8.2 | MB | 0.5 | AR-11 | T20 passes |
+| AR-16 | Build and test the **F0 setup flow** in the test tenant; export as package; import to SCBX and run on TEST/PROD sites; manual permission steps P1–P6 (`implementation/01-provisioning/setup-flow`) | §5, §6, §8 | MB / PA | 1.0 | AR-11 | F0 re-run creates nothing new; G1 checks pass |
 
 ### E2 — User Experience
 
@@ -196,6 +200,7 @@ Roles: **RA** = CCoE Registry Admin, **MB** = M365 / Lists builder, **PA** = Pow
 | AR-32 | Clean application data: de-duplicate, assign `APP-###`, resolve owner emails to Entra users, `CriticalityConfirmed = No` until O6 is closed | §5.2, §5.7, A6 | RA | 1.5 | AR-31 | 50 apps; every owner resolves to an active Entra user |
 | AR-33 | Clean technology and license data; assign `TEC-###` and `LIC-###`; set `NoticePeriodDays` (0 where none); build map rows | §5.3–5.5 | RA + PROC | 1.5 | AR-31, O5 | Each license has a Technology where required; no duplicate map pairs |
 | AR-34 | Import in order: Ref → Technology → Applications → Licenses → Financials → Map; then set the `Config` ID counters to the highest imported numbers | §7.4 | RA | 1.0 | AR-12–14, AR-32, AR-33 | Row counts match source; lookups resolve |
+| AR-36 | Build and test the **F8 Excel import flow**; import test workbook; export as package (`implementation/02-data/Import-Flow-F8.md`) | §5, §7.4 | PA | 1.25 | AR-16, AR-30 | Test workbook counts match; re-run creates nothing; Config counters set |
 | AR-35 | Validation pass: completeness report; owners confirm their records | §7.4 | RA + AO | 0.75 | AR-34, AR-44 | Average completeness ≥ 80%; gaps sent to owners |
 
 ### E4 — Automation (Power Automate)

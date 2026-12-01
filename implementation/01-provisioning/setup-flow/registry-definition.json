@@ -1,0 +1,1413 @@
+{
+ "version": "0.2",
+ "generatedFrom": "tools/build_definition.py",
+ "lists": [
+  {
+   "key": "RefUnits",
+   "title": "Ref_Units",
+   "template": 100,
+   "quickLaunch": true,
+   "titleField": {
+    "title": "Unit Name",
+    "required": true,
+    "unique": true
+   },
+   "fields": [
+    {
+     "name": "UnitHead",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{581749f3-b8aa-5716-99c2-cd7a65d8fb67}\" Type=\"User\" Name=\"UnitHead\" StaticName=\"UnitHead\" DisplayName=\"Unit Head\" Required=\"FALSE\" UserSelectionMode=\"PeopleOnly\" UserSelectionScope=\"0\" ShowField=\"ImnName\"></Field>",
+       "Options": 24
+      }
+     }
+    }
+   ],
+   "views": [],
+   "formatters": [],
+   "entityTypeName": "RefUnitsList"
+  },
+  {
+   "key": "RefVendors",
+   "title": "Ref_Vendors",
+   "template": 100,
+   "quickLaunch": true,
+   "titleField": {
+    "title": "Vendor Name",
+    "required": true,
+    "unique": true
+   },
+   "fields": [
+    {
+     "name": "AccountManager",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{a7f0c3b2-1ae1-55d1-855b-0c8035e6a588}\" Type=\"Text\" Name=\"AccountManager\" StaticName=\"AccountManager\" DisplayName=\"Account Manager\" Required=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "SupportContact",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{0f8c5e18-ccd7-5ea4-abe3-2880ca9b150a}\" Type=\"Text\" Name=\"SupportContact\" StaticName=\"SupportContact\" DisplayName=\"Support Contact\" Required=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Remarks",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{f3662fb5-6b1d-58b0-b79f-cfeb214fca37}\" Type=\"Note\" Name=\"Remarks\" StaticName=\"Remarks\" DisplayName=\"Remarks\" Required=\"FALSE\" NumLines=\"4\" RichText=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    }
+   ],
+   "views": [],
+   "formatters": [],
+   "entityTypeName": "RefVendorsList"
+  },
+  {
+   "key": "Config",
+   "title": "Config",
+   "template": 100,
+   "quickLaunch": false,
+   "titleField": {
+    "title": "Key",
+    "required": true,
+    "unique": true
+   },
+   "fields": [
+    {
+     "name": "ConfigValue",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{293498a1-dbb7-5f5e-8ce9-fe953670e40f}\" Type=\"Note\" Name=\"ConfigValue\" StaticName=\"ConfigValue\" DisplayName=\"Value\" Required=\"FALSE\" NumLines=\"4\" RichText=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "ConfigDescription",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{3f10bbc3-1bfb-509e-bbd2-00d971fbe0a8}\" Type=\"Note\" Name=\"ConfigDescription\" StaticName=\"ConfigDescription\" DisplayName=\"Description\" Required=\"FALSE\" NumLines=\"4\" RichText=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    }
+   ],
+   "views": [],
+   "formatters": [],
+   "entityTypeName": "ConfigList"
+  },
+  {
+   "key": "NotificationLog",
+   "title": "Notification_Log",
+   "template": 100,
+   "quickLaunch": false,
+   "titleField": {
+    "title": "Summary",
+    "required": false
+   },
+   "fields": [
+    {
+     "name": "LogKey",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{8a37c9b2-5d23-5919-8bab-f25dd209be0c}\" Type=\"Text\" Name=\"LogKey\" StaticName=\"LogKey\" DisplayName=\"Log Key\" Required=\"TRUE\" EnforceUniqueValues=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"120\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "ItemID",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{fee4286e-2383-519c-b369-7809b0db9027}\" Type=\"Text\" Name=\"ItemID\" StaticName=\"ItemID\" DisplayName=\"Item ID\" Required=\"FALSE\" Indexed=\"TRUE\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "LogItemType",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{1676e99d-f974-578f-902c-ba0f9284caac}\" Type=\"Choice\" Name=\"LogItemType\" StaticName=\"LogItemType\" DisplayName=\"Item Type\" Required=\"FALSE\" FillInChoice=\"FALSE\" Format=\"Dropdown\"><CHOICES><CHOICE>License</CHOICE><CHOICE>Application</CHOICE><CHOICE>Technology</CHOICE></CHOICES></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Threshold",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{30fc1187-8982-5c42-a1a7-bcd8806b14a4}\" Type=\"Text\" Name=\"Threshold\" StaticName=\"Threshold\" DisplayName=\"Threshold\" Required=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Recipients",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{d116fd3f-99da-5275-85fa-11cd15c6e43f}\" Type=\"Note\" Name=\"Recipients\" StaticName=\"Recipients\" DisplayName=\"Recipients\" Required=\"FALSE\" NumLines=\"4\" RichText=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "SentOn",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{ac533df4-4605-588b-ba64-1bed486015e2}\" Type=\"DateTime\" Name=\"SentOn\" StaticName=\"SentOn\" DisplayName=\"Sent On\" Required=\"FALSE\" Format=\"DateTime\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "FlowRunID",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{5f480fee-6ebe-5c6b-9117-45f1087dff9a}\" Type=\"Text\" Name=\"FlowRunID\" StaticName=\"FlowRunID\" DisplayName=\"Flow Run ID\" Required=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    }
+   ],
+   "views": [],
+   "formatters": [],
+   "entityTypeName": "NotificationLogList"
+  },
+  {
+   "key": "Technology",
+   "title": "Technology",
+   "template": 100,
+   "quickLaunch": true,
+   "titleField": {
+    "title": "Product Name",
+    "required": true
+   },
+   "fields": [
+    {
+     "name": "TechID",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{905b32d0-36e9-5f13-ab69-2e614dcd1813}\" Type=\"Text\" Name=\"TechID\" StaticName=\"TechID\" DisplayName=\"Tech ID\" Required=\"FALSE\" EnforceUniqueValues=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"20\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Vendor",
+     "lookupList": "RefVendors",
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{304d563e-146b-5cb6-b179-95b208f2261f}\" Type=\"Lookup\" Name=\"Vendor\" StaticName=\"Vendor\" DisplayName=\"Vendor\" Required=\"TRUE\" List=\"{__LOOKUP_LIST_ID__}\" ShowField=\"Title\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "TechType",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{99b6c4c6-ac70-57bc-87ca-1d0cb92c1837}\" Type=\"Choice\" Name=\"TechType\" StaticName=\"TechType\" DisplayName=\"Tech Type\" Required=\"TRUE\" FillInChoice=\"FALSE\" Format=\"Dropdown\"><CHOICES><CHOICE>Operating System</CHOICE><CHOICE>Database</CHOICE><CHOICE>Middleware</CHOICE><CHOICE>Security</CHOICE><CHOICE>Monitoring</CHOICE><CHOICE>Network Appliance</CHOICE><CHOICE>SaaS</CHOICE><CHOICE>PaaS Service</CHOICE><CHOICE>Library-Framework</CHOICE><CHOICE>Other</CHOICE></CHOICES></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Version",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{10d1dc27-de8d-5ca2-848c-b25a11fdfaf9}\" Type=\"Text\" Name=\"Version\" StaticName=\"Version\" DisplayName=\"Version\" Required=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "EndOfSupportDate",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{6c90d02d-d605-53aa-ac47-c5c45f48ac2a}\" Type=\"DateTime\" Name=\"EndOfSupportDate\" StaticName=\"EndOfSupportDate\" DisplayName=\"End of Support Date\" Required=\"FALSE\" Format=\"DateOnly\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "TechOwner",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{a37ecbed-2491-5fbb-9a55-2d554c4e3556}\" Type=\"User\" Name=\"TechOwner\" StaticName=\"TechOwner\" DisplayName=\"Tech Owner\" Required=\"TRUE\" UserSelectionMode=\"PeopleAndGroups\" UserSelectionScope=\"0\" ShowField=\"ImnName\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Standard",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{3d8dd877-fc07-53bb-99c8-fe175149d45e}\" Type=\"Choice\" Name=\"Standard\" StaticName=\"Standard\" DisplayName=\"Standard\" Required=\"FALSE\" FillInChoice=\"FALSE\" Format=\"Dropdown\"><CHOICES><CHOICE>Approved</CHOICE><CHOICE>Tolerated</CHOICE><CHOICE>Deprecated</CHOICE><CHOICE>Prohibited</CHOICE></CHOICES></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Completeness",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{77d3d305-2557-5568-bf4f-8553878512c4}\" Type=\"Number\" Name=\"Completeness\" StaticName=\"Completeness\" DisplayName=\"Record Completeness %\" Required=\"FALSE\" ShowInNewForm=\"FALSE\" ShowInEditForm=\"FALSE\" Min=\"0\" Decimals=\"0\" Max=\"100\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "OwnerIssue",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{ff7355d1-b329-5711-a85e-0001307e78d4}\" Type=\"Boolean\" Name=\"OwnerIssue\" StaticName=\"OwnerIssue\" DisplayName=\"Owner Issue\" Required=\"FALSE\" ShowInNewForm=\"FALSE\" ShowInEditForm=\"FALSE\"><Default>0</Default></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Remarks",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{abd8922c-8557-5b70-ace8-d9fa0a0078fc}\" Type=\"Note\" Name=\"Remarks\" StaticName=\"Remarks\" DisplayName=\"Remarks\" Required=\"FALSE\" NumLines=\"4\" RichText=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    }
+   ],
+   "views": [
+    {
+     "title": "End of Support within 12 months",
+     "default": false,
+     "fields": [
+      "TechID",
+      "LinkTitle",
+      "Vendor",
+      "TechType",
+      "Version",
+      "EndOfSupportDate",
+      "TechOwner",
+      "Standard"
+     ],
+     "query": "<OrderBy><FieldRef Name='EndOfSupportDate' Ascending='TRUE'/></OrderBy><Where><Leq><FieldRef Name='EndOfSupportDate'/><Value Type='DateTime'><Today OffsetDays='365'/></Value></Leq></Where>"
+    }
+   ],
+   "formatters": [],
+   "entityTypeName": "TechnologyList"
+  },
+  {
+   "key": "Applications",
+   "title": "Applications",
+   "template": 100,
+   "quickLaunch": true,
+   "titleField": {
+    "title": "Application Name",
+    "required": true
+   },
+   "fields": [
+    {
+     "name": "AppID",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{77b5f7f6-7792-53bd-bf83-f87c13008dac}\" Type=\"Text\" Name=\"AppID\" StaticName=\"AppID\" DisplayName=\"App ID\" Required=\"FALSE\" EnforceUniqueValues=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"20\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Description",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{2add494e-879f-5913-8ded-a8919e74e18e}\" Type=\"Note\" Name=\"Description\" StaticName=\"Description\" DisplayName=\"Description\" Required=\"TRUE\" NumLines=\"4\" RichText=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "BusinessOwner",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{ed5b7485-0aa4-5387-8bfe-e7916824fcb8}\" Type=\"User\" Name=\"BusinessOwner\" StaticName=\"BusinessOwner\" DisplayName=\"Business Owner\" Required=\"TRUE\" UserSelectionMode=\"PeopleOnly\" UserSelectionScope=\"0\" ShowField=\"ImnName\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "TechnicalOwner",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{26da8b58-6d55-5534-84df-76cf918e140f}\" Type=\"User\" Name=\"TechnicalOwner\" StaticName=\"TechnicalOwner\" DisplayName=\"Technical Owner\" Required=\"TRUE\" UserSelectionMode=\"PeopleOnly\" UserSelectionScope=\"0\" ShowField=\"ImnName\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "SupportGroup",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{c0fe893f-413c-5f0b-8eb8-dd07a49d43bc}\" Type=\"Choice\" Name=\"SupportGroup\" StaticName=\"SupportGroup\" DisplayName=\"Support Group\" Required=\"TRUE\" FillInChoice=\"TRUE\" Format=\"Dropdown\"><CHOICES><CHOICE>SCBX Support - Applications</CHOICE><CHOICE>SCBX Support - Infrastructure</CHOICE><CHOICE>Vendor Managed</CHOICE></CHOICES></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "OwningUnit",
+     "lookupList": "RefUnits",
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{d4e367df-9f02-5fef-ae47-30dc1604efc8}\" Type=\"Lookup\" Name=\"OwningUnit\" StaticName=\"OwningUnit\" DisplayName=\"Owning SCBX Unit\" Required=\"TRUE\" List=\"{__LOOKUP_LIST_ID__}\" ShowField=\"Title\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Criticality",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{a81e56f3-2e21-5bba-93c4-8d44ce66e392}\" Type=\"Choice\" Name=\"Criticality\" StaticName=\"Criticality\" DisplayName=\"Business Criticality\" Required=\"TRUE\" FillInChoice=\"FALSE\" Format=\"Dropdown\"><CHOICES><CHOICE>Critical</CHOICE><CHOICE>High</CHOICE><CHOICE>Medium</CHOICE><CHOICE>Low</CHOICE></CHOICES></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "CriticalityConfirmed",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{4368be0d-a30a-50ff-9551-e9a9c00191c6}\" Type=\"Boolean\" Name=\"CriticalityConfirmed\" StaticName=\"CriticalityConfirmed\" DisplayName=\"Criticality Confirmed\" Required=\"FALSE\"><Default>0</Default></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Lifecycle",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{11e33e42-6056-5ebc-875d-c4bbe1ad0a69}\" Type=\"Choice\" Name=\"Lifecycle\" StaticName=\"Lifecycle\" DisplayName=\"Lifecycle Status\" Required=\"TRUE\" FillInChoice=\"FALSE\" Format=\"Dropdown\"><CHOICES><CHOICE>Planned</CHOICE><CHOICE>In Development</CHOICE><CHOICE>Production</CHOICE><CHOICE>Retiring</CHOICE><CHOICE>Retired</CHOICE></CHOICES></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "HostingModel",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{c48bc3d7-8201-5cb9-a153-ad9e5a6f699e}\" Type=\"Choice\" Name=\"HostingModel\" StaticName=\"HostingModel\" DisplayName=\"Hosting Model\" Required=\"TRUE\" FillInChoice=\"FALSE\" Format=\"Dropdown\"><CHOICES><CHOICE>Azure</CHOICE><CHOICE>AWS</CHOICE><CHOICE>GCP</CHOICE><CHOICE>On-Premises</CHOICE><CHOICE>SaaS</CHOICE><CHOICE>Hybrid</CHOICE></CHOICES></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "CloudAccountRef",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{df8a4346-50d0-5a4c-94ef-e73385203514}\" Type=\"Text\" Name=\"CloudAccountRef\" StaticName=\"CloudAccountRef\" DisplayName=\"Subscription / Account / Project\" Required=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "DataClassification",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{17802b73-f37a-57b0-b964-74a49823c6cd}\" Type=\"Choice\" Name=\"DataClassification\" StaticName=\"DataClassification\" DisplayName=\"Data Classification\" Required=\"TRUE\" FillInChoice=\"FALSE\" Format=\"Dropdown\"><CHOICES><CHOICE>Public</CHOICE><CHOICE>Internal</CHOICE><CHOICE>Confidential</CHOICE><CHOICE>Restricted</CHOICE></CHOICES></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "InternetFacing",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{c6dd49b9-a3b6-5a59-b279-21545c77e8c6}\" Type=\"Boolean\" Name=\"InternetFacing\" StaticName=\"InternetFacing\" DisplayName=\"Internet Facing\" Required=\"FALSE\"><Default>0</Default></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "RTO",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{a56c6f61-e372-503e-a57f-a18ab4db7a35}\" Type=\"Number\" Name=\"RTO\" StaticName=\"RTO\" DisplayName=\"RTO (hours)\" Required=\"FALSE\" Min=\"0\" Decimals=\"1\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "RPO",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{469807a2-6b84-5873-8332-bcdd7b2533b7}\" Type=\"Number\" Name=\"RPO\" StaticName=\"RPO\" DisplayName=\"RPO (hours)\" Required=\"FALSE\" Min=\"0\" Decimals=\"1\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "DRAvailable",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{0d336805-341e-5159-946d-89886c17b023}\" Type=\"Choice\" Name=\"DRAvailable\" StaticName=\"DRAvailable\" DisplayName=\"DR in Place\" Required=\"FALSE\" FillInChoice=\"FALSE\" Format=\"Dropdown\"><CHOICES><CHOICE>Yes</CHOICE><CHOICE>No</CHOICE><CHOICE>Partial</CHOICE><CHOICE>N/A</CHOICE></CHOICES></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "ConsumingEntities",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{6b990ef8-8356-581c-bdbc-6a874694f54a}\" Type=\"MultiChoice\" Name=\"ConsumingEntities\" StaticName=\"ConsumingEntities\" DisplayName=\"Consuming Entities\" Required=\"FALSE\" FillInChoice=\"TRUE\"><CHOICES><CHOICE>SCBX</CHOICE></CHOICES></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "RepoURL",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{87cc5805-e05b-5c40-9f39-2fa5babc016d}\" Type=\"URL\" Name=\"RepoURL\" StaticName=\"RepoURL\" DisplayName=\"Source Repository\" Required=\"FALSE\" Format=\"Hyperlink\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "DocURL",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{a18b68c5-0a89-5508-913d-4036b886f734}\" Type=\"URL\" Name=\"DocURL\" StaticName=\"DocURL\" DisplayName=\"Architecture Doc\" Required=\"FALSE\" Format=\"Hyperlink\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "GoLiveDate",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{c74675ca-1fbc-58e2-866a-f80a1f964f42}\" Type=\"DateTime\" Name=\"GoLiveDate\" StaticName=\"GoLiveDate\" DisplayName=\"Go-Live Date\" Required=\"FALSE\" Format=\"DateOnly\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "RetirementDate",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{51999b7f-e5a7-5a85-a2db-30202521385f}\" Type=\"DateTime\" Name=\"RetirementDate\" StaticName=\"RetirementDate\" DisplayName=\"Planned Retirement\" Required=\"FALSE\" Format=\"DateOnly\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "LastReviewDate",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{f4bcb55e-ae27-5b42-8aed-a439a94bff36}\" Type=\"DateTime\" Name=\"LastReviewDate\" StaticName=\"LastReviewDate\" DisplayName=\"Last Reviewed\" Required=\"TRUE\" Format=\"DateOnly\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "NextReviewDate",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{bce036eb-525a-5c74-8e30-fc4f09208c48}\" Type=\"DateTime\" Name=\"NextReviewDate\" StaticName=\"NextReviewDate\" DisplayName=\"Next Review Due\" Required=\"FALSE\" Indexed=\"TRUE\" ShowInNewForm=\"FALSE\" ShowInEditForm=\"FALSE\" Format=\"DateOnly\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Completeness",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{e3e8aa0c-e1f0-5396-800e-cf336b17c94f}\" Type=\"Number\" Name=\"Completeness\" StaticName=\"Completeness\" DisplayName=\"Record Completeness %\" Required=\"FALSE\" ShowInNewForm=\"FALSE\" ShowInEditForm=\"FALSE\" Min=\"0\" Decimals=\"0\" Max=\"100\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "OwnerIssue",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{73a4779d-650d-5b43-bfc0-74420905b169}\" Type=\"Boolean\" Name=\"OwnerIssue\" StaticName=\"OwnerIssue\" DisplayName=\"Owner Issue\" Required=\"FALSE\" ShowInNewForm=\"FALSE\" ShowInEditForm=\"FALSE\"><Default>0</Default></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "OwnerIssueNote",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{b7f7bb4e-7a16-5428-9139-d76d227b3a51}\" Type=\"Text\" Name=\"OwnerIssueNote\" StaticName=\"OwnerIssueNote\" DisplayName=\"Owner Issue Detail\" Required=\"FALSE\" ShowInNewForm=\"FALSE\" ShowInEditForm=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Remarks",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{51e33fd1-2a2c-526f-b28c-940300da0630}\" Type=\"Note\" Name=\"Remarks\" StaticName=\"Remarks\" DisplayName=\"Remarks\" Required=\"FALSE\" NumLines=\"4\" RichText=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    }
+   ],
+   "views": [
+    {
+     "title": "All Active",
+     "default": true,
+     "fields": [
+      "AppID",
+      "LinkTitle",
+      "BusinessOwner",
+      "TechnicalOwner",
+      "OwningUnit",
+      "Criticality",
+      "Lifecycle",
+      "HostingModel",
+      "NextReviewDate",
+      "Completeness"
+     ],
+     "query": "<OrderBy><FieldRef Name='AppID' Ascending='TRUE'/></OrderBy><Where><Neq><FieldRef Name='Lifecycle'/><Value Type='Choice'>Retired</Value></Neq></Where>"
+    },
+    {
+     "title": "My Applications",
+     "default": false,
+     "fields": [
+      "AppID",
+      "LinkTitle",
+      "BusinessOwner",
+      "TechnicalOwner",
+      "OwningUnit",
+      "Criticality",
+      "Lifecycle",
+      "HostingModel",
+      "NextReviewDate",
+      "Completeness"
+     ],
+     "query": "<OrderBy><FieldRef Name='AppID' Ascending='TRUE'/></OrderBy><Where><Or><Eq><FieldRef Name='BusinessOwner' LookupId='TRUE'/><Value Type='Integer'><UserID Type='Integer'/></Value></Eq><Eq><FieldRef Name='TechnicalOwner' LookupId='TRUE'/><Value Type='Integer'><UserID Type='Integer'/></Value></Eq></Or></Where>"
+    },
+    {
+     "title": "Review Overdue",
+     "default": false,
+     "fields": [
+      "AppID",
+      "LinkTitle",
+      "BusinessOwner",
+      "TechnicalOwner",
+      "OwningUnit",
+      "Criticality",
+      "Lifecycle",
+      "HostingModel",
+      "NextReviewDate",
+      "Completeness"
+     ],
+     "query": "<OrderBy><FieldRef Name='NextReviewDate' Ascending='TRUE'/></OrderBy><Where><And><Lt><FieldRef Name='NextReviewDate'/><Value Type='DateTime'><Today OffsetDays='0'/></Value></Lt><Neq><FieldRef Name='Lifecycle'/><Value Type='Choice'>Retired</Value></Neq></And></Where>"
+    },
+    {
+     "title": "Critical without DR-RTO",
+     "default": false,
+     "fields": [
+      "AppID",
+      "LinkTitle",
+      "TechnicalOwner",
+      "Criticality",
+      "DRAvailable",
+      "RTO",
+      "RPO",
+      "Lifecycle"
+     ],
+     "query": "<OrderBy><FieldRef Name='AppID' Ascending='TRUE'/></OrderBy><Where><And><And><Eq><FieldRef Name='Criticality'/><Value Type='Choice'>Critical</Value></Eq><Or><Or><Neq><FieldRef Name='DRAvailable'/><Value Type='Choice'>Yes</Value></Neq><IsNull><FieldRef Name='DRAvailable'/></IsNull></Or><IsNull><FieldRef Name='RTO'/></IsNull></Or></And><Neq><FieldRef Name='Lifecycle'/><Value Type='Choice'>Retired</Value></Neq></And></Where>"
+    },
+    {
+     "title": "Owner Issue",
+     "default": false,
+     "fields": [
+      "AppID",
+      "LinkTitle",
+      "BusinessOwner",
+      "TechnicalOwner",
+      "OwningUnit",
+      "OwnerIssueNote"
+     ],
+     "query": "<OrderBy><FieldRef Name='AppID' Ascending='TRUE'/></OrderBy><Where><Eq><FieldRef Name='OwnerIssue'/><Value Type='Boolean'>1</Value></Eq></Where>"
+    },
+    {
+     "title": "Criticality Unconfirmed",
+     "default": false,
+     "fields": [
+      "AppID",
+      "LinkTitle",
+      "BusinessOwner",
+      "OwningUnit",
+      "Criticality",
+      "CriticalityConfirmed"
+     ],
+     "query": "<OrderBy><FieldRef Name='AppID' Ascending='TRUE'/></OrderBy><Where><And><Or><Eq><FieldRef Name='CriticalityConfirmed'/><Value Type='Boolean'>0</Value></Eq><IsNull><FieldRef Name='CriticalityConfirmed'/></IsNull></Or><Neq><FieldRef Name='Lifecycle'/><Value Type='Choice'>Retired</Value></Neq></And></Where>"
+    }
+   ],
+   "formatters": [
+    {
+     "field": "Criticality",
+     "json": "{\"$schema\": \"https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json\", \"elmType\": \"div\", \"attributes\": {\"class\": \"=if(@currentField == 'Critical', 'sp-field-severity--blocked', if(@currentField == 'High', 'sp-field-severity--severeWarning', if(@currentField == 'Medium', 'sp-field-severity--warning', if(@currentField == 'Low', 'sp-field-severity--good', ''))))\"}, \"children\": [{\"elmType\": \"span\", \"style\": {\"padding\": \"0 4px\"}, \"txtContent\": \"@currentField\"}]}"
+    }
+   ],
+   "entityTypeName": "ApplicationsList"
+  },
+  {
+   "key": "Licenses",
+   "title": "Licenses & Contracts",
+   "template": 100,
+   "quickLaunch": true,
+   "titleField": {
+    "title": "Title",
+    "required": true
+   },
+   "fields": [
+    {
+     "name": "LicenseID",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{d1cb920f-8907-5cef-9a92-edf91eaa537c}\" Type=\"Text\" Name=\"LicenseID\" StaticName=\"LicenseID\" DisplayName=\"License ID\" Required=\"FALSE\" EnforceUniqueValues=\"TRUE\" Indexed=\"TRUE\" MaxLength=\"20\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "ItemType",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{85e1a825-498d-5125-b6ab-1598eb4795eb}\" Type=\"Choice\" Name=\"ItemType\" StaticName=\"ItemType\" DisplayName=\"Item Type\" Required=\"TRUE\" FillInChoice=\"FALSE\" Format=\"Dropdown\"><CHOICES><CHOICE>Software License</CHOICE><CHOICE>SaaS Subscription</CHOICE><CHOICE>Support &amp; Maintenance</CHOICE><CHOICE>SSL-TLS Certificate</CHOICE><CHOICE>Domain</CHOICE><CHOICE>Hardware Warranty</CHOICE><CHOICE>Cloud Commitment</CHOICE><CHOICE>Other</CHOICE></CHOICES></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Technology",
+     "lookupList": "Technology",
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{7159cc32-9ef0-5d24-96f5-8782ca0eded9}\" Type=\"Lookup\" Name=\"Technology\" StaticName=\"Technology\" DisplayName=\"Technology\" Required=\"FALSE\" List=\"{__LOOKUP_LIST_ID__}\" ShowField=\"TechID\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "RelatedApplication",
+     "lookupList": "Applications",
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{ea68a642-5621-528e-ad48-7287d660926a}\" Type=\"LookupMulti\" Name=\"RelatedApplication\" StaticName=\"RelatedApplication\" DisplayName=\"Related Application\" Required=\"FALSE\" List=\"{__LOOKUP_LIST_ID__}\" ShowField=\"AppID\" Mult=\"TRUE\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Vendor",
+     "lookupList": "RefVendors",
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{8412bc9f-c804-5588-8036-f705b101373e}\" Type=\"Lookup\" Name=\"Vendor\" StaticName=\"Vendor\" DisplayName=\"Vendor\" Required=\"TRUE\" List=\"{__LOOKUP_LIST_ID__}\" ShowField=\"Title\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "LicenseModel",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{87e4c5b3-0ef5-5ad8-8ce6-ac5e7d420283}\" Type=\"Choice\" Name=\"LicenseModel\" StaticName=\"LicenseModel\" DisplayName=\"License Model\" Required=\"FALSE\" FillInChoice=\"FALSE\" Format=\"Dropdown\"><CHOICES><CHOICE>Perpetual</CHOICE><CHOICE>Subscription</CHOICE><CHOICE>Per-core</CHOICE><CHOICE>Per-user</CHOICE><CHOICE>Enterprise</CHOICE><CHOICE>Other</CHOICE></CHOICES></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Quantity",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{bfdda79d-d076-544d-8e92-95c9fe99ba57}\" Type=\"Number\" Name=\"Quantity\" StaticName=\"Quantity\" DisplayName=\"Quantity\" Required=\"FALSE\" Min=\"0\" Decimals=\"0\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "StartDate",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{d9b0ffad-33dd-5518-9d2c-01a2b81166cc}\" Type=\"DateTime\" Name=\"StartDate\" StaticName=\"StartDate\" DisplayName=\"Start Date\" Required=\"TRUE\" Format=\"DateOnly\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "ExpiryDate",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{dab41725-36ab-5a03-9512-ab7b55c5fb74}\" Type=\"DateTime\" Name=\"ExpiryDate\" StaticName=\"ExpiryDate\" DisplayName=\"Expiry Date\" Required=\"TRUE\" Indexed=\"TRUE\" Format=\"DateOnly\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "NoticePeriodDays",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{dc4ca004-ce2d-5223-8363-37dea5350616}\" Type=\"Number\" Name=\"NoticePeriodDays\" StaticName=\"NoticePeriodDays\" DisplayName=\"Notice Period (days)\" Required=\"TRUE\" Min=\"0\" Decimals=\"0\"><Default>90</Default></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "NoticeDeadline",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "Options": 24,
+       "SchemaXml": "<Field ID=\"{2be3d1eb-16b0-58e2-bb0f-f513111f9484}\" Type=\"Calculated\" Name=\"NoticeDeadline\" StaticName=\"NoticeDeadline\" DisplayName=\"Notice Deadline\" ResultType=\"DateTime\" Format=\"DateOnly\" ReadOnly=\"TRUE\"><Formula>=[Expiry Date]-[Notice Period (days)]</Formula><FieldRefs><FieldRef Name=\"ExpiryDate\"/><FieldRef Name=\"NoticePeriodDays\"/></FieldRefs></Field>"
+      }
+     }
+    },
+    {
+     "name": "AutoRenew",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{46fffbee-be65-55fb-89ee-2a0fc58d79d8}\" Type=\"Boolean\" Name=\"AutoRenew\" StaticName=\"AutoRenew\" DisplayName=\"Auto Renew\" Required=\"FALSE\"><Default>0</Default></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "ContractRef",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{bcf04c70-1042-518e-a642-987d4e866f59}\" Type=\"Text\" Name=\"ContractRef\" StaticName=\"ContractRef\" DisplayName=\"Contract Ref (PO / contract no.)\" Required=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "LicenseOwner",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{d688bf46-3761-5b06-92ae-67b31cd3a357}\" Type=\"User\" Name=\"LicenseOwner\" StaticName=\"LicenseOwner\" DisplayName=\"License Owner\" Required=\"TRUE\" UserSelectionMode=\"PeopleOnly\" UserSelectionScope=\"0\" ShowField=\"ImnName\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "RenewalOwner",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{2d35ce77-6878-50e0-afb3-d3dd17cb2841}\" Type=\"User\" Name=\"RenewalOwner\" StaticName=\"RenewalOwner\" DisplayName=\"Renewal Owner\" Required=\"TRUE\" UserSelectionMode=\"PeopleOnly\" UserSelectionScope=\"0\" ShowField=\"ImnName\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "RenewalStatus",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{266358f3-5cda-5c3a-89b4-26848ff08b37}\" Type=\"Choice\" Name=\"RenewalStatus\" StaticName=\"RenewalStatus\" DisplayName=\"Renewal Status\" Required=\"TRUE\" FillInChoice=\"FALSE\" Format=\"Dropdown\"><CHOICES><CHOICE>Active</CHOICE><CHOICE>Renewal Planning</CHOICE><CHOICE>Renewal In Progress</CHOICE><CHOICE>Renewed</CHOICE><CHOICE>Will Not Renew</CHOICE><CHOICE>Expired</CHOICE></CHOICES><Default>Active</Default></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "ExpiryBand",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{7647f910-6814-5eea-a411-79a156af7fd4}\" Type=\"Choice\" Name=\"ExpiryBand\" StaticName=\"ExpiryBand\" DisplayName=\"Expiry Band\" Required=\"FALSE\" ShowInNewForm=\"FALSE\" ShowInEditForm=\"FALSE\" FillInChoice=\"FALSE\" Format=\"Dropdown\"><CHOICES><CHOICE>Healthy</CHOICE><CHOICE>≤90</CHOICE><CHOICE>≤60</CHOICE><CHOICE>≤30</CHOICE><CHOICE>≤7</CHOICE><CHOICE>Expired</CHOICE></CHOICES><Default>Healthy</Default></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "RenewedBy",
+     "lookupList": "Licenses",
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{d252f3c9-6a10-5811-b38c-22034bb22b73}\" Type=\"Lookup\" Name=\"RenewedBy\" StaticName=\"RenewedBy\" DisplayName=\"Renewed By\" Required=\"FALSE\" List=\"{__LOOKUP_LIST_ID__}\" ShowField=\"LicenseID\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Completeness",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{ec8fd7bf-e74e-5f60-8a30-8c09e56e7f96}\" Type=\"Number\" Name=\"Completeness\" StaticName=\"Completeness\" DisplayName=\"Record Completeness %\" Required=\"FALSE\" ShowInNewForm=\"FALSE\" ShowInEditForm=\"FALSE\" Min=\"0\" Decimals=\"0\" Max=\"100\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Remarks",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{bfae7e1c-bc07-5149-8205-c12966da66e4}\" Type=\"Note\" Name=\"Remarks\" StaticName=\"Remarks\" DisplayName=\"Remarks\" Required=\"FALSE\" NumLines=\"4\" RichText=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    }
+   ],
+   "views": [
+    {
+     "title": "Expiring within 90 days",
+     "default": true,
+     "fields": [
+      "LicenseID",
+      "LinkTitle",
+      "ItemType",
+      "Technology",
+      "Vendor",
+      "ExpiryDate",
+      "NoticeDeadline",
+      "RenewalOwner",
+      "RenewalStatus",
+      "ExpiryBand"
+     ],
+     "query": "<OrderBy><FieldRef Name='ExpiryDate' Ascending='TRUE'/></OrderBy><Where><And><Leq><FieldRef Name='ExpiryDate'/><Value Type='DateTime'><Today OffsetDays='90'/></Value></Leq><And><Neq><FieldRef Name='RenewalStatus'/><Value Type='Choice'>Renewed</Value></Neq><Neq><FieldRef Name='RenewalStatus'/><Value Type='Choice'>Will Not Renew</Value></Neq></And></And></Where>"
+    },
+    {
+     "title": "Notice deadline within 60 days",
+     "default": false,
+     "fields": [
+      "LicenseID",
+      "LinkTitle",
+      "ItemType",
+      "Technology",
+      "Vendor",
+      "ExpiryDate",
+      "NoticeDeadline",
+      "RenewalOwner",
+      "RenewalStatus",
+      "ExpiryBand"
+     ],
+     "query": "<OrderBy><FieldRef Name='NoticeDeadline' Ascending='TRUE'/></OrderBy><Where><And><And><Leq><FieldRef Name='NoticeDeadline'/><Value Type='DateTime'><Today OffsetDays='60'/></Value></Leq><Geq><FieldRef Name='NoticeDeadline'/><Value Type='DateTime'><Today OffsetDays='0'/></Value></Geq></And><And><Neq><FieldRef Name='RenewalStatus'/><Value Type='Choice'>Renewed</Value></Neq><Neq><FieldRef Name='RenewalStatus'/><Value Type='Choice'>Will Not Renew</Value></Neq></And></And></Where>"
+    },
+    {
+     "title": "My Renewals",
+     "default": false,
+     "fields": [
+      "LicenseID",
+      "LinkTitle",
+      "ItemType",
+      "Technology",
+      "Vendor",
+      "ExpiryDate",
+      "NoticeDeadline",
+      "RenewalOwner",
+      "RenewalStatus",
+      "ExpiryBand"
+     ],
+     "query": "<OrderBy><FieldRef Name='ExpiryDate' Ascending='TRUE'/></OrderBy><Where><Or><Eq><FieldRef Name='RenewalOwner' LookupId='TRUE'/><Value Type='Integer'><UserID Type='Integer'/></Value></Eq><Eq><FieldRef Name='LicenseOwner' LookupId='TRUE'/><Value Type='Integer'><UserID Type='Integer'/></Value></Eq></Or></Where>"
+    },
+    {
+     "title": "Expired",
+     "default": false,
+     "fields": [
+      "LicenseID",
+      "LinkTitle",
+      "ItemType",
+      "Technology",
+      "Vendor",
+      "ExpiryDate",
+      "NoticeDeadline",
+      "RenewalOwner",
+      "RenewalStatus",
+      "ExpiryBand"
+     ],
+     "query": "<OrderBy><FieldRef Name='ExpiryDate' Ascending='TRUE'/></OrderBy><Where><And><Lt><FieldRef Name='ExpiryDate'/><Value Type='DateTime'><Today OffsetDays='0'/></Value></Lt><And><Neq><FieldRef Name='RenewalStatus'/><Value Type='Choice'>Renewed</Value></Neq><Neq><FieldRef Name='RenewalStatus'/><Value Type='Choice'>Will Not Renew</Value></Neq></And></And></Where>"
+    }
+   ],
+   "formatters": [
+    {
+     "field": "ExpiryBand",
+     "json": "{\"$schema\": \"https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json\", \"elmType\": \"div\", \"attributes\": {\"class\": \"=if(@currentField == 'Expired', 'sp-field-severity--blocked', if(@currentField == '≤7', 'sp-field-severity--severeWarning', if(@currentField == '≤30', 'sp-field-severity--warning', if(@currentField == '≤60', 'sp-field-severity--low', if(@currentField == '≤90', 'sp-field-severity--low', if(@currentField == 'Healthy', 'sp-field-severity--good', ''))))))\"}, \"children\": [{\"elmType\": \"span\", \"style\": {\"padding\": \"0 4px\"}, \"txtContent\": \"@currentField\"}]}"
+    },
+    {
+     "field": "RenewalStatus",
+     "json": "{\"$schema\": \"https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json\", \"elmType\": \"div\", \"attributes\": {\"class\": \"=if(@currentField == 'Expired', 'sp-field-severity--blocked', if(@currentField == 'Renewal Planning', 'sp-field-severity--warning', if(@currentField == 'Renewal In Progress', 'sp-field-severity--low', if(@currentField == 'Renewed', 'sp-field-severity--good', if(@currentField == 'Active', 'sp-field-severity--good', '')))))\"}, \"children\": [{\"elmType\": \"span\", \"style\": {\"padding\": \"0 4px\"}, \"txtContent\": \"@currentField\"}]}"
+    }
+   ],
+   "entityTypeName": "LicensesList"
+  },
+  {
+   "key": "AppTechMap",
+   "title": "App-Technology Map",
+   "template": 100,
+   "quickLaunch": true,
+   "titleField": {
+    "title": "Map Key",
+    "required": false,
+    "indexed": true,
+    "hideOnForms": true
+   },
+   "fields": [
+    {
+     "name": "Application",
+     "lookupList": "Applications",
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{f6e84fe1-59a1-51dd-b3e5-1dee07198761}\" Type=\"Lookup\" Name=\"Application\" StaticName=\"Application\" DisplayName=\"Application\" Required=\"TRUE\" List=\"{__LOOKUP_LIST_ID__}\" ShowField=\"AppID\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Technology",
+     "lookupList": "Technology",
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{cd3fe857-95cd-5775-b6ff-5773d20d3324}\" Type=\"Lookup\" Name=\"Technology\" StaticName=\"Technology\" DisplayName=\"Technology\" Required=\"TRUE\" List=\"{__LOOKUP_LIST_ID__}\" ShowField=\"TechID\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Environment",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{34ac4e9b-10b4-51ff-ae01-00bd1ffd257e}\" Type=\"MultiChoice\" Name=\"Environment\" StaticName=\"Environment\" DisplayName=\"Environment\" Required=\"FALSE\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Prod</CHOICE><CHOICE>Non-Prod</CHOICE><CHOICE>DR</CHOICE></CHOICES></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "UsageNote",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{163f1ac8-ab66-5126-b97b-99f73c3baf7a}\" Type=\"Text\" Name=\"UsageNote\" StaticName=\"UsageNote\" DisplayName=\"Usage Note\" Required=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    }
+   ],
+   "views": [],
+   "formatters": [],
+   "entityTypeName": "AppTechMapList"
+  },
+  {
+   "key": "LicenseFinancials",
+   "title": "License_Financials",
+   "template": 100,
+   "quickLaunch": false,
+   "optional": "CostOptionA",
+   "titleField": {
+    "title": "License ID",
+    "required": true,
+    "unique": true
+   },
+   "fields": [
+    {
+     "name": "AnnualCost",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{27b98c7a-c7f4-5646-8d6b-9f0eafc298f9}\" Type=\"Currency\" Name=\"AnnualCost\" StaticName=\"AnnualCost\" DisplayName=\"Annual Cost (THB)\" Required=\"FALSE\" LCID=\"1054\" Decimals=\"2\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "ContractDoc",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{e10f9b19-9135-5ec4-9a46-07e5f09d1167}\" Type=\"URL\" Name=\"ContractDoc\" StaticName=\"ContractDoc\" DisplayName=\"Contract Document\" Required=\"FALSE\" Format=\"Hyperlink\"></Field>",
+       "Options": 24
+      }
+     }
+    },
+    {
+     "name": "Remarks",
+     "lookupList": null,
+     "body": {
+      "parameters": {
+       "__metadata": {
+        "type": "SP.XmlSchemaFieldCreationInformation"
+       },
+       "SchemaXml": "<Field ID=\"{2dc1ef24-7d8a-542e-b7a8-e6c40d7cf459}\" Type=\"Note\" Name=\"Remarks\" StaticName=\"Remarks\" DisplayName=\"Remarks\" Required=\"FALSE\" NumLines=\"4\" RichText=\"FALSE\"></Field>",
+       "Options": 24
+      }
+     }
+    }
+   ],
+   "views": [],
+   "formatters": [],
+   "entityTypeName": "LicenseFinancialsList"
+  },
+  {
+   "key": "RegistryBackups",
+   "title": "Registry Backups",
+   "template": 101,
+   "quickLaunch": false,
+   "fields": [],
+   "views": [],
+   "formatters": [],
+   "entityTypeName": "RegistryBackups"
+  }
+ ],
+ "config": [
+  {
+   "key": "ExpiryThresholds",
+   "value": "90,60,30,7",
+   "description": "Days before expiry at which F1 notifies. Bands in ExpiryBand must match."
+  },
+  {
+   "key": "NoticeBufferDays",
+   "value": "30",
+   "description": "Days before NoticeDeadline at which the NOTICE alert is sent."
+  },
+  {
+   "key": "EoSThresholdsDays",
+   "value": "180,90",
+   "description": "End-of-support warning windows used by F5 and F6."
+  },
+  {
+   "key": "EscalationDL",
+   "value": "{{EscalationDL}}",
+   "description": "CC for 7-day and expired notifications, and overdue reviews."
+  },
+  {
+   "key": "AlertsTeamId",
+   "value": "<team-id>",
+   "description": "Teams team ID of the CCoE Registry Alerts channel."
+  },
+  {
+   "key": "AlertsChannelId",
+   "value": "<channel-id>",
+   "description": "Teams channel ID of the CCoE Registry Alerts channel."
+  },
+  {
+   "key": "NotifyMode",
+   "value": "Test",
+   "description": "Test = all messages go to TestRecipient only. Live = real recipients."
+  },
+  {
+   "key": "TestRecipient",
+   "value": "{{TestRecipient}}",
+   "description": "Recipient for every message while NotifyMode = Test."
+  },
+  {
+   "key": "SiteUrl",
+   "value": "{{SiteUrl}}",
+   "description": "Registry site URL, used to build item links in messages."
+  },
+  {
+   "key": "LastAppNo",
+   "value": "0",
+   "description": "Highest APP-### number used. F4 increments. Set after import."
+  },
+  {
+   "key": "LastTechNo",
+   "value": "0",
+   "description": "Highest TEC-### number used. F4 increments. Set after import."
+  },
+  {
+   "key": "LastLicenseNo",
+   "value": "0",
+   "description": "Highest LIC-### number used. F4 increments. Set after import."
+  }
+ ]
+}

@@ -1,12 +1,16 @@
 # 02 — Data collection, import and test data
 
+> **No PowerShell?** Use the **F8 import flow**: [`Import-Flow-F8.md`](Import-Flow-F8.md), with `test-data/AppRegistry_TestData.xlsx` for the tests. The PowerShell import below is the alternative.
+
 Covers breakdown tasks AR-30 to AR-35.
 
 | File | Purpose |
 |---|---|
 | `AppRegistry_Data_Collection_Template.xlsx` | Template to send to owners and Procurement (AR-30, AR-31) |
 | `Import-AppRegistryData.ps1` | Validates the filled template and loads it into the lists (AR-34) |
-| `test-data/*.csv` | Test records for T1–T20 on the **test site**. Dates are relative (`TODAY+89`) |
+| `test-data/*.csv`, `test-data/AppRegistry_TestData.xlsx` | Test records for T1–T20 on the **test site**. Dates are relative (`TODAY+89`). The xlsx is used by F8 |
+| `Import-Flow-F8.md` | No-PowerShell import flow |
+| `tools/make_template.py` | Regenerates the template and the test workbook (maintainers only) |
 
 ## 1. Collect
 
